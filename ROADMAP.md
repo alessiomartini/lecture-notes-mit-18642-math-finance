@@ -20,8 +20,10 @@
 
 ## Page layout
 - [x] 16:9 page format: the notes are always read on a computer (was 25 x 29.7 cm; should also apply to the template `~/.claude/templates/lecture-notes/preamble.tex` and the other notes) (from Google Tasks, 2026-11-04). Done 2026-11-05 for this book: `lecture-notes/preamble.tex` has `paperwidth=31.5cm,paperheight=18cm` (see Log). The template and the other notes are tracked in their own repos.
+- [x] Back to A4, one column (2026-12-22): no right column, course notes and history as PDF comments, version and date on the title page; the 16:9 layout and the scroll book were dropped.
 
 ## Ideas
+- [ ] HTML version of the notes with collapsible examples/proofs (not possible in a PDF); start from the study HTML
 - [x] Chapter 3: add a plot in the multivariate normal paragraph (level ellipses) and check whether figures are missing elsewhere (Alessio's note, see ch00)
 - [ ] Chapter 3: empirical SML plot with real data (portfolios sorted by beta, e.g. French data library), not invented
 - [x] Chapter 3: fix the alignment between the chi-square proof and the coursenote (the proof takes precedence)
@@ -70,6 +72,7 @@ Option (a) from the projects-overview inbox: public release, but only of the A4 
   uncertain; solutions go to the chapter end instead.
 
 ## Log
+- 2026-12-22: layout back to A4, one column: no right column, examples/proofs inline, course notes (grey) and history (brown) as real PDF comments; scroll build dropped; version and date on the title page; abstract says how the notes were made.
 - 2026-11-21: 🤖 Docs cleanup: ROADMAP translated to English, 16:9 item ticked, duplicate figures item merged, CLAUDE.md condensed, root README added. 🤖 Read the chapter 3 notes: 13 notes answered (15 answer boxes), 8 comments marked as seen, 4 requests moved to ch00-requests (open); latexmk build without errors. Study HTML: `\o`, `\inmargin` and the ch03/ch09 TikZ figures now compile to SVG; A4 version: 2 of the 3 Overfull boxes fixed (1.4 pt remains in ch25), wide figures no longer overflow. Chapter 3: figure of the level ellipses of the bivariate normal (rho = 0, +-0.6) with the principal axes; chi-square coursenote moved into the proof (same notation, no content removed); two ch00 requests marked done; the other missing figures listed in Ideas. Added 3 figures to chapter 3: diversification (volatility vs n), PCA with the first component on a simulated sample, concave utility with Jensen, certainty equivalent and risk premium; also (a) joint pmf (independent vs dependent but uncorrelated) and (e) MGF of $N(1,1)$ and Exp(2) with tangent at 0 and pole at $t=\lambda$: chapter 3 figures complete. Study HTML: the "unresolved ref" warnings for ch03:fig-* were not a bug but an artefact, labels are read from the `.aux` files in `build/` and are resolved after a full build (no change to study/build.py). Independent check (clean sandbox): study HTML ch03 = 14 SVG figures out of 14, ch09 ok; `python build.py public` without undefined references, a single Overfull (1.4 pt, ch25). Building also needs `texlive-fonts-extra`, `texlive-plain-generic` and `tex-gyre` (packages `newpx`, `binhex`, TeX Gyre Heros): without them `pdflatex failed` for every figure.
 - 2026-11-07: 🤖 Appendix A: the "planned" row (`21m383-...-lecture-28_transcript.pdf`) clarified as a transcript of another OCW course (21M.383, from the file name), marked "--"; not compiled (no LaTeX in the sandbox).
 - 2026-11-06: public A4 version of all the notes (`python build.py public`, release `latest-pdf` updated by a GitHub Action on every push to main); notes, answers, feedback, mysolution and requests left out; right-column boxes put in the text; template `~/.claude/templates/lecture-notes` updated with the `public` flag.

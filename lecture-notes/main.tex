@@ -18,8 +18,11 @@
   {\large based on MIT 18.642 (Fall 2024) and MIT 18.S096 (Fall 2013)\par}
   \vspace{1.5cm}
   {\large Alessio Martini\par}
+  \vspace{0.3cm}
+  \InputIfFileExists{build/version.tex}{}{\def\notesversion{?}\def\notesdate{\today}}%
+  {\normalsize Version \notesversion, \notesdate\par}
   \vfill
-  \begin{minipage}{0.92\textwidth}\small
+  \begin{minipage}{0.9\textwidth}\small\raggedright
     \textbf{Attribution.} These notes are an adaptation of the MIT OpenCourseWare courses
     \emph{18.642 Topics in Mathematics with Applications in Finance} (Fall 2024; Peter Kempthorne,
     Vasily Strela, Jake Xia; \url{https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/})
@@ -31,6 +34,13 @@
     \textbf{Changes made.} The lecture content was reorganised by topic, paraphrased and re-derived (not
     transcribed), and extended with intuition and finance boxes, figures, exercises and solutions. Any mistake
     is mine. This adaptation is not endorsed by MIT, by the course instructors or by OpenCourseWare.
+    \smallskip
+
+    \emph{How they were made.} The sources are the OCW lecture videos with their transcripts, the slides, the
+    lecture notes, the problem sets and the data of the two courses. The notes were written chapter by chapter
+    with Claude Code (Anthropic), with Claude Opus~5.5 and Claude Sonnet~5.5, under written rules: paraphrase,
+    never invent; timestamps link points to the second of the video where they are explained. Not reviewed by the
+    instructors: mistakes are possible.
     \smallskip
 
     \textbf{Licence.} Like the original material, this work is licensed under the Creative Commons
@@ -56,8 +66,11 @@
   {\large based on MIT 18.642 (Fall 2024) and MIT 18.S096 (Fall 2013)\par}
   \vspace{2cm}
   {\large Personal study notes of Alessio Martini\par}
+  \vspace{0.3cm}
+  \InputIfFileExists{build/version.tex}{}{\def\notesversion{?}\def\notesdate{\today}}%
+  {\normalsize Version \notesversion, \notesdate\par}
   \vfill
-  \begin{minipage}{0.85\textwidth}\small
+  \begin{minipage}{0.9\textwidth}\small\raggedright
     These notes are a personal, non-commercial study aid derived from the MIT OpenCourseWare
     courses \emph{18.642 Topics in Mathematics with Applications in Finance} (Fall 2024;
     instructors Peter Kempthorne, Vasily Strela, Jake Xia) and \emph{18.S096 Topics in
@@ -66,6 +79,11 @@
     The original material is licensed under Creative Commons BY-NC-SA 4.0
     (\url{https://ocw.mit.edu/terms}); these notes are shared under the same licence.
     Lecture content is paraphrased and re-derived, not transcribed; any mistakes are mine.
+    \emph{How they were made.} The sources are the OCW lecture videos with their transcripts, the slides, the
+    lecture notes, the problem sets and the data of the two courses. The notes were written chapter by chapter
+    with Claude Code (Anthropic), with Claude Opus~5.5 and Claude Sonnet~5.5, under written rules: paraphrase,
+    never invent; timestamps link points to the second of the video where they are explained. Not reviewed by the
+    instructors: mistakes are possible.
   \end{minipage}
   \vspace{1cm}
 \end{titlepage}
@@ -92,10 +110,13 @@ Part~\ref{part:2013}. Every chapter opens with a \textbf{Sources} box listing th
   \item \textcolor{intucol}{\textbf{Intuition}} boxes give the ``physicist's reading'' of a result.
   \item \textcolor{fincol}{\textbf{In finance}} boxes explain where the mathematics is used in practice.
   \item \textcolor{cscol}{\textbf{Lab}} and \textbf{Case study} boxes are the R case studies of the course.
-  \item \textcolor{srccol}{\textbf{Course notes}} record errata in the slides, differences between the 2013 and
-        2024 versions and material that was not recorded; \textcolor{recallcol}{\textbf{Recall}} boxes restate
-        briefly something explained earlier; \textcolor{histcol}{\textbf{History}} boxes and
+  \item \textcolor{recallcol}{\textbf{Recall}} boxes restate briefly something explained earlier;
         \textcolor{histcol}{\textbf{asides}} are curiosities.
+  \item \textcolor{cnotecol}{\textbf{Course notes}} (errata in the slides, differences between the 2013 and
+        2024 versions, material that was not recorded) and \textcolor{histcol}{\textbf{history}} notes are
+        PDF comments: an icon in the right margin, level with their paragraph; click it, or open the comments
+        pane of the viewer. They hold plain text only (formulas as \LaTeX\ source, timestamps as
+        [2024 L12 @ 23:10] without link) and are not printed.
   \item \textbf{Beyond the core} blocks (grey bar on the left, smaller type) hold material that can be
         skipped on a first reading.
 \end{itemize}
@@ -104,8 +125,8 @@ Part~\ref{part:2013}. Every chapter opens with a \textbf{Sources} box listing th
 course, at minute 23:10 of the video, is where the point is explained in class (a link to the video). The 2024
 lecture~1 is split into three videos, written \ts{24}{1-II}{12:36}.
 
-\paragraph{Versions.} This is the A4 version of the notes. The repository also builds a screen version
-(16:9, with a side column for annotations) used for study; it is not published.
+\paragraph{Versions.} This is the public A4 version of the notes. The repository also builds a study version, with the
+reader's own notes, answers and feedback in the text; it is not published.
 \else
 \begin{paracol}{2}
 
@@ -134,20 +155,22 @@ Part~\ref{part:2013}. Every chapter opens with a \textbf{Sources} box listing th
         skipped on a first reading: auxiliary derivations, numerical checks, 2013-vs-2024 details.
 \end{itemize}
 
-\paragraph{The right column.} The page is laid out for a screen: the text is always on the left and a
-column on the right holds \textcolor{thmcol}{\textbf{proofs}}, \textcolor{intcol}{\textbf{examples}},
-\textcolor{srccol}{\textbf{course notes}} (errata in the slides, differences between the 2013 and 2024
-versions, material that was not recorded; numbered with your notes, a grey-blue number in the text marks
-what they are about), \textcolor{histcol}{\textbf{history}} boxes and
-\textcolor{histcol}{\textbf{asides}} (curiosities), your \textcolor{notecol!80!black}{\textbf{notes}} with their
-\textcolor{anscol}{\textbf{answers}}, and \textcolor{exerdark}{\textbf{feedback}} on your solutions. Each item
-starts level with the paragraph it belongs to; when the right column is longer, the text leaves a gap.
+\paragraph{Note boxes.} Everything is in the text, right after the paragraph it belongs to:
+\textcolor{intcol}{\textbf{examples}} and \textcolor{thmcol}{\textbf{proofs}} (boxed like the theorems),
+\textcolor{histcol}{\textbf{asides}} (curiosities), \textcolor{recallcol}{\textbf{recalls}}, your
+\textcolor{notecol!80!black}{\textbf{notes}} with their \textcolor{anscol}{\textbf{answers}}, and
+\textcolor{exerdark}{\textbf{feedback}} on your solutions.
+\textcolor{cnotecol}{\textbf{Course notes}} (grey; errata in the slides, differences between the 2013 and 2024
+versions, material that was not recorded) and \textcolor{histcol}{\textbf{history}} (brown) are
+PDF comments: an icon in the right margin, level with their paragraph; click it, or open the comments
+pane of the viewer. They hold plain text only (formulas as \LaTeX\ source, timestamps as
+[2024 L12 @ 23:10] without link) and are not printed.
 
 \paragraph{Video timestamps.} A tag such as \ts{24}{12}{23:10} means: lecture~12 of the 2024
 course, at minute 23:10 of the video, is where the point is explained in class. The 2024
 lecture~1 is split into three videos, written \ts{24}{1-II}{12:36}.
 
-\paragraph{Your annotations.} While reading, write directly in the chapter files. The macro \verb|\note{...}| prints a comment in the margin next to the text where it is written: a doubt, an idea, a reminder. For example \verb|\note{Why is duration divided by $1+y$?}| produces the box in the margin here. When a doubt is answered, the note and its answer become one box in the right column. Requests about the notes themselves are collected in the chapter \emph{Requests about these notes}, which also lists how read and unread notes are marked.\note{Why is the duration of a zero-coupon bond $T/(1+y)$ and not simply $T$? \emph{(Example: delete it from \file{main.tex}.)}}
+\paragraph{Your annotations.} While reading, write directly in the chapter files. The macro \verb|\note{...}| prints a comment in a yellow box right after the paragraph where it is written: a doubt, an idea, a reminder. For example \verb|\note{Why is duration divided by $1+y$?}| produces the box below. When a doubt is answered, the note and its answer become one box. Requests about the notes themselves are collected in the chapter \emph{Requests about these notes}, which also lists how read and unread notes are marked.\note{Why is the duration of a zero-coupon bond $T/(1+y)$ and not simply $T$? \emph{(Example: delete it from \file{main.tex}.)}}
 
 \flushside
 \end{paracol}

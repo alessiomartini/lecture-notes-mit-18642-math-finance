@@ -57,8 +57,7 @@ cd lecture-notes && python build.py public   # -> build/book-a4.pdf (A4, one col
 
 Same sources, built with the flag `\publicmode` (`main-a4.tex` defines it and reads `main.tex`; the code is at the end
 of `preamble.tex`). Left out: `\note`, `answer`, `\feedback`, `mysolution`, the "Requests about these notes" chapter, the
-study-only text on the title page. Right-column boxes (examples, proofs, history, asides, recalls, course notes) become
-ordinary boxes in the text. Output goes to `build/public/` so it never touches the study build.
+study-only text on the title page. Output goes to `build/public/` so it never touches the study build.
 It is licensed CC BY-NC-SA 4.0 like the MIT OpenCourseWare originals (attribution on the title page).
 A GitHub Action (`.github/workflows/public-pdf.yml`) builds only this version at every push to `main` and
 publishes it as the release **latest-pdf** (file `lecture-notes-mit-18642-A4.pdf`, overwritten); the study PDF
@@ -66,16 +65,10 @@ publishes it as the release **latest-pdf** (file `lecture-notes-mit-18642-A4.pdf
 
 ## Layout
 
-Screen layout, not print: 16:9 pages (31.5x18 cm, the PC screen), two parallel columns (`paracol`; every chapter file is
-one `paracol` environment, opened and closed by `include` hooks in `preamble.tex`). Left: the text,
-15 cm (the old A4 text width). Right, 6.5 cm: proofs, examples, course notes, history, asides
-(`\scriptsize`) and the reader's notes, answers and feedback (`\tiny`). Right-column items are queued
-and written at the end of the paragraph (or box, or list) they belong to, but start level with its
-beginning: the source file:line of the paragraph start is written to the `.aux` and on the next run
-the columns are synchronised there (needs two runs; see the comment in `preamble.tex`); when the
-right column is still busy the text waits, leaving a gap. With the 2026 kernel `\globalcounter` breaks
-for `chapter`/`section`/`table`: sectioning counters are copied to the right column with
-`\synccounter` instead. The old A4 two-sided geometry is in a comment in `preamble.tex`. Figures/tables must stay below ~14.5 cm.
+A4, one column (since 2026-12-22; the 16:9 two-column screen layout and the scroll book were dropped). Notes, answers,
+feedback, examples, proofs, asides and recalls are boxes in the text, queued and typeset after the paragraph they belong
+to. `coursenote` and `history` are real PDF comments (an icon in the right margin, plain text only, not printed); see
+`\pdfnote` in `preamble.tex`. The title page shows the version (commit count + hash) and build date, written by `build.py`.
 
 ## Annotation Macros (defined in `preamble.tex`)
 

@@ -35,6 +35,7 @@
 \usepackage[most]{tcolorbox}
 \usepackage{listings}
 \usepackage{fancyhdr}
+\usepackage{xurl} % URLs may break anywhere (long links overflowed the A4 line)
 \usepackage[colorlinks=true,linkcolor=NavyBlue,urlcolor=NavyBlue,citecolor=NavyBlue]{hyperref}
 \usepackage[nameinlink]{cleveref}
 
@@ -424,7 +425,9 @@
   }
 \ExplSyntaxOff
 \makeatletter % consecutive tags may break between them, but never before punctuation
-\DeclareRobustCommand{\ts}[3]{\mbox{\footnotesize\sffamily\color{srccol}\tslink{#1}{#2}{#3}{\color{srccol}[$\blacktriangleright$\,20#1\,L#2\,@\,#3]}}\@ifnextchar\ts{\allowbreak}{}}
+% between two tags: a break that may leave the line ragged (a line of tags alone cannot be justified)
+\newcommand{\ts@sep}{\hskip 0pt plus 4em\penalty0\hskip 0.25em plus -4em\relax}
+\DeclareRobustCommand{\ts}[3]{\mbox{\footnotesize\sffamily\color{srccol}\tslink{#1}{#2}{#3}{\color{srccol}[$\blacktriangleright$\,20#1\,L#2\,@\,#3]}}\@ifnextchar\ts{\ts@sep}{}}
 \makeatother
 
 % ---------- listings (short R snippets) ----------

@@ -84,7 +84,7 @@ $x_{n,p}$.
 \end{coursenote}
 
 \paragraph{``Linear'' means linear in $\bm\beta$.} The columns of $X$ can be any functions of the
-underlying variables \ts{24}{6}{1:10:32} \ts{13}{6}{6:19}:
+underlying variables \ts{24}{6}{1:10:32}\ts{13}{6}{6:19}:
 \begin{itemize}
   \item polynomials, $x_{i,j}=x_i^{\,j}$ (a truncated Taylor expansion);
   \item Fourier terms, $x_{i,j}=\sin(jx_i)$ or $\cos(jx_i)$, for cyclical behaviour;
@@ -140,7 +140,7 @@ what is actually predictable. But with $b\approx1$ its $R^2$ says little: ``tomo
 $R^2\approx0.997$; the honest comparison is on the daily \emph{changes} (\cref{ch:timeseries}).
 \end{solution}
 
-\paragraph{Steps for fitting a model} \ts{24}{6}{1:14:47} \ts{13}{6}{8:24}.
+\paragraph{Steps for fitting a model} \ts{24}{6}{1:14:47}\ts{13}{6}{8:24}.
 \begin{enumerate}[1.]
   \item Propose a model: the response and its \emph{scale} (e.g.\ log prices, so that errors are
         percentage moves \ts{13}{6}{9:25}), the explanatory variables (including functions of them), and
@@ -157,7 +157,7 @@ Step 5 is where the work is on hard problems: the model should be tailored to th
 other way round \ts{13}{6}{12:31}.
 
 \begin{definition}[Assumptions on the errors]\label{ch05:def-assumptions}
-In increasing generality \ts{24}{6}{1:15:54} \ts{13}{6}{14:38}:
+In increasing generality \ts{24}{6}{1:15:54}\ts{13}{6}{14:38}:
 \begin{itemize}
   \item \emph{Normal linear model}: $\varepsilon_1,\dots,\varepsilon_n$ i.i.d.\ $N(0,\sigma^2)$.
   \item \emph{Gauss--Markov}: $\E[\bm\varepsilon]=\bm 0$ and $\Cov(\bm\varepsilon)=\sigma^2I_n$, i.e.\ zero mean,
@@ -199,7 +199,7 @@ and the \emph{ordinary least-squares} (OLS) estimate $\hat{\bm\beta}$ minimises 
 where $X_{[j]}$ is the $j$-th column of $X$ \ts{13}{6}{33:40}. The Hessian is
 $\partial^2Q/\partial\bm\beta\,\partial\bm\beta\T=2X\T X$, positive semi-definite since
 $\bm v\T X\T X\bm v=\|X\bm v\|^2\ge0$: $Q$ is convex, so every stationary point is a global minimum
-\ts{24}{8}{5:16} \ts{13}{6}{32:34}. Setting the gradient to zero gives the \emph{normal equations}
+\ts{24}{8}{5:16}\ts{13}{6}{32:34}. Setting the gradient to zero gives the \emph{normal equations}
 \begin{equation}\label{ch05:eq-normal}
   X\T(\bm y-X\hat{\bm\beta})=\bm 0\iff X\T X\hat{\bm\beta}=X\T\bm y
   \quad\Longrightarrow\quad \hat{\bm\beta}=(X\T X)^{-1}X\T\bm y .
@@ -217,7 +217,7 @@ way to remember the name: \eqref{ch05:eq-normal} says that the residual vector i
 
 \subsection{The hat matrix}
 The fitted values are $\hat{\bm y}=X\hat{\bm\beta}=H\bm y$ with the $n\times n$ \emph{hat matrix}
-\ts{24}{8}{8:36} \ts{13}{6}{39:58}
+\ts{24}{8}{8:36}\ts{13}{6}{39:58}
 \[
   H=X(X\T X)^{-1}X\T ,
 \]
@@ -268,7 +268,7 @@ projection, and $I-H$ the complementary one.
 \end{tikzpicture}
 \caption{Least squares in $\R^n$: $\hat{\bm y}$ is the orthogonal projection of $\bm y$ on the column space of
 $X$ (spanned here by two columns), and the residual is perpendicular to it
-\ts{24}{8}{13:50} \ts{13}{6}{42:08}.}\label{ch05:fig-geometry}
+\ts{24}{8}{13:50}\ts{13}{6}{42:08}.}\label{ch05:fig-geometry}
 \end{figure}
 
 \begin{intuition}[Two pictures of the same fit]
@@ -370,7 +370,7 @@ $0.349$, while the $t$ values stay $5.206$ and $2.949$.
 
 \begin{definition}[Gauss--Markov assumptions]
 The data $(\bm y,X)$ follow a linear model satisfying the Gauss--Markov assumptions if $\bm y$ is an
-observation of a random vector $\bm Y$ with \ts{24}{8}{1:11:00} \ts{13}{6}{45:22}
+observation of a random vector $\bm Y$ with \ts{24}{8}{1:11:00}\ts{13}{6}{45:22}
 \[
   \E[\bm Y\mid X,\bm\beta]=X\bm\beta,\qquad \Cov(\bm Y\mid X,\bm\beta)=\sigma^2I_n\quad(\sigma^2>0),
 \]
@@ -396,7 +396,7 @@ $\hat\theta=c_1\hat\beta_1+\dots+c_p\hat\beta_p+c_{p+1}$ with the OLS estimates.
   \item linear in $\bm y$, $\hat\theta=\sum_ib_iy_i$ with constants $b_i$ depending on $X$ only.
 \end{enumerate}
 Under the Gauss--Markov assumptions it has the smallest variance among \emph{all} linear unbiased estimators
-of $\theta$: it is the \emph{best linear unbiased estimator} (BLUE) \ts{24}{8}{1:12:05} \ts{13}{6}{46:25}.
+of $\theta$: it is the \emph{best linear unbiased estimator} (BLUE) \ts{24}{8}{1:12:05}\ts{13}{6}{46:25}.
 \end{theorem}
 \begin{proof}
 (2013 notes) \ts{13}{6}{51:42}. Without loss of generality $c_{p+1}=0$; write $\bm c=(c_1,\dots,c_p)\T$. Then
@@ -455,9 +455,9 @@ For $y=\beta_0+\beta_1x+\varepsilon$ under Gauss--Markov, $\Var(\hat\beta_1)=\si
 \section{Generalised least squares}\label{ch05:sec-gls}
 Suppose now $\bm Y=X\bm\beta+\bm\varepsilon$ with $\E[\bm\varepsilon]=\bm 0$ and $\Cov(\bm\varepsilon)=\sigma^2\Sigma$, where $\sigma^2$ is an unknown scale
 and $\Sigma$ is a \emph{known} $n\times n$ positive definite matrix giving the relative variances and the
-correlations of the observations \ts{24}{8}{1:13:07} \ts{13}{6}{54:45}. By the spectral theorem
+correlations of the observations \ts{24}{8}{1:13:07}\ts{13}{6}{54:45}. By the spectral theorem
 (\cref{thm:spectral}) $\Sigma=U\Lambda U\T$ has the symmetric positive definite inverse square root
-$\Sigma^{-1/2}=U\Lambda^{-1/2}U\T$. Transform the data \ts{24}{8}{1:15:23} \ts{13}{6}{55:47}:
+$\Sigma^{-1/2}=U\Lambda^{-1/2}U\T$. Transform the data \ts{24}{8}{1:15:23}\ts{13}{6}{55:47}:
 \[\begin{gathered}
   \bm Y^*=\Sigma^{-1/2}\bm Y,\quad X^*=\Sigma^{-1/2}X,\quad \bm\varepsilon^*=\Sigma^{-1/2}\bm\varepsilon:\\
   \bm Y^*=X^*\bm\beta+\bm\varepsilon^*,\quad \Cov(\bm\varepsilon^*)=\sigma^2\Sigma^{-1/2}\Sigma\Sigma^{-1/2}=\sigma^2I_n .
@@ -470,7 +470,7 @@ OLS on the starred data:
 \end{equation}
 Equivalently $\hat{\bm\beta}_{\text{GLS}}$ minimises the Mahalanobis-type criterion $(\bm y-X\bm\beta)\T\Sigma^{-1}(\bm y-X\bm\beta)$. If
 $\Sigma=\diag(\sigma_1^2,\dots,\sigma_n^2)$ this is \emph{weighted least squares} with weights $1/\sigma_i^2$: noisy cases are
-down-weighted \ts{24}{8}{1:16:24} \ts{13}{6}{57:55}. The main source of non-diagonal $\Sigma$ in finance is time
+down-weighted \ts{24}{8}{1:16:24}\ts{13}{6}{57:55}. The main source of non-diagonal $\Sigma$ in finance is time
 dependence: errors at nearby dates are more correlated than errors far apart \ts{24}{8}{1:14:15}; e.g.\ AR(1)
 errors have $\Sigma_{ij}\propto\rho^{|i-j|}$ (\cref{ch:timeseries}).
 
@@ -494,7 +494,7 @@ standard errors are corrected (heteroscedasticity- and autocorrelation-consisten
 For an $n$-variate random vector $\bm Y$ the moment-generating function is $M_{\bm Y}(\bm t)=\E[e^{\bm t\T\bm Y}]$,
 $\bm t\in\R^n$ \ts{24}{8}{21:10}. In the normal linear model the $Y_i$ are independent $N(\mu_i,\sigma^2)$ with
 $\bm\mu=X\bm\beta$ (independent but not identically distributed \ts{13}{6}{57:55}), so the expectation of the product
-factorises \ts{24}{8}{22:13} \ts{13}{6}{1:02:09}:
+factorises \ts{24}{8}{22:13}\ts{13}{6}{1:02:09}:
 \[
   M_{\bm Y}(\bm t)=\prod_{i=1}^n\E[e^{t_iY_i}]=\prod_{i=1}^ne^{t_i\mu_i+\frac12t_i^2\sigma^2}
   =\exp\Bigl(\bm t\T\bm\mu+\tfrac12\bm t\T\Sigma\bm t\Bigr),\qquad \Sigma=\sigma^2I_n .
@@ -507,7 +507,7 @@ Linear maps: $A\bm Y\sim N_m(A\bm\mu,A\Sigma A\T)$ for every $A$ (singular $\Sig
 \end{recall}
 Applying this with $A=(X\T X)^{-1}X\T$ \ts{24}{8}{24:21}: $\bm t=A\T\bm\tau=X(X\T X)^{-1}\bm\tau$ gives $\bm t\T\bm\mu=\bm\tau\T\bm\beta$ and
 $\bm t\T(\sigma^2I)\bm t=\bm\tau\T\sigma^2(X\T X)^{-1}\bm\tau$, so $\hat{\bm\beta}\sim N_p(\bm\beta,\sigma^2(X\T X)^{-1})$ and
-$\hat\beta_j\sim N(\beta_j,\sigma^2C_{jj})$ \ts{24}{8}{26:31} \ts{13}{6}{1:04:19}.
+$\hat\beta_j\sim N(\beta_j,\sigma^2C_{jj})$ \ts{24}{8}{26:31}\ts{13}{6}{1:04:19}.
 
 \begin{coursenote}[Errata in the MGF slides]
 \begin{itemize}
@@ -527,7 +527,7 @@ With $Z,Z_k$ i.i.d.\ $N(0,1)$ and independent $V_i\sim\chi^2_{\nu_i}$: $\sum_{k\
 
 \begin{theorem}[Normal linear regression]\label{ch05:thm-normal}
 Let $\bm y=X\bm\beta+\bm\varepsilon$ with $X\in\R^{n\times p}$ of rank $p$ and $\bm\varepsilon\sim N_n(\bm 0,\sigma^2I_n)$. Then
-\ts{24}{8}{33:00} \ts{13}{6}{1:15:54}:
+\ts{24}{8}{33:00}\ts{13}{6}{1:15:54}:
 \begin{enumerate}[(i)]
   \item $\hat{\bm\beta}=(X\T X)^{-1}X\T\bm y\sim N_p\bigl(\bm\beta,\sigma^2(X\T X)^{-1}\bigr)$;
   \item $\hat{\bm\varepsilon}=(I_n-H)\bm y\sim N_n\bigl(\bm 0,\sigma^2(I_n-H)\bigr)$, a degenerate normal: $X\T\hat{\bm\varepsilon}=\bm 0$ identically
@@ -604,7 +604,7 @@ $\mathrm{se}(\hat\beta_j)$ printed by R.
 \subsection{Maximum likelihood in the normal model}
 The \emph{likelihood} is the joint density of the data seen as a function of the unknown parameters,
 $L(\bm\beta,\sigma^2)=p(\bm y\mid X,\bm\beta,\sigma^2)$; maximum likelihood (ML) estimates make the observed data ``most
-likely'' \ts{24}{11}{10:53} \ts{13}{6}{1:20:05}. For the normal linear model
+likely'' \ts{24}{11}{10:53}\ts{13}{6}{1:20:05}. For the normal linear model
 \[
   L(\bm\beta,\sigma^2)=\prod_{i=1}^n\frac{1}{\sqrt{2\pi\sigma^2}}e^{-\frac{(y_i-\bm x_i\T\bm\beta)^2}{2\sigma^2}},\qquad
   \log L=-\frac n2\log(2\pi\sigma^2)-\frac{1}{2\sigma^2}Q(\bm\beta)
@@ -748,7 +748,7 @@ constraint. Under $H_0$
   F=\frac{(\text{RSS}_0-\text{RSS})/q}{\text{RSS}/(n-p)}\sim F_{q,\,n-p}.
 \]
 The most common case is $A=[0\ I_q]$: $H_0:\beta_{k+1}=\dots=\beta_p=0$ with $k=p-q$, i.e.\ the \emph{sub-model} using
-only the first $k$ columns of $X$ is adequate \ts{24}{8}{43:35} \ts{24}{11}{6:33}.
+only the first $k$ columns of $X$ is adequate \ts{24}{8}{43:35}\ts{24}{11}{6:33}.
 \end{theorem}
 \begin{proof}
 The constrained fitted values range over $L_0=\{X\bm\beta:A\bm\beta=\bm 0\}$, a subspace of $\operatorname{col}(X)$ of dimension $p-q$

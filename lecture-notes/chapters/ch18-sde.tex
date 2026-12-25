@@ -665,14 +665,15 @@ Derive the moment equations of the CIR process from Dynkin's formula and solve f
 & && \quad\Phi=e^{-Ah}\\
 &\text{Generator:} && \mathcal L=\mu\partial_x+\tfrac12\sigma^2\partial_x^2,\quad\dd f=(\partial_t+\mathcal L)f\dd t+\sigma f_x\dd B\\
 &\text{Feynman--Kac:} && u_t+\mathcal Lu-ru=0,\ u(T,\cdot)=g\ \Longleftrightarrow\ u=\E\bigl[e^{-\int_t^Tr}\,g(X_T)\mid X_t=x\bigr]\\
-&\text{Fokker--Planck:} && \partial_tp=-\partial_y(\mu p)+\tfrac12\partial_y^2(\sigma^2p),\quad p_{\mathrm{st}}\propto e^{-2U/\sigma^2}\ (\mu=-U')\\
+&\text{Fokker--Planck:} && \partial_tp=-\partial_y(\mu p)+\tfrac12\partial_y^2(\sigma^2p),\\
+& && p_{\mathrm{st}}\propto e^{-2U/\sigma^2}\ (\mu=-U')\\
 &\text{Vasicek bond:} && P=e^{-br+(b-\tau)(\theta-\sigma^2/2\kappa^2)},\\
 & && \quad{}-\sigma^2b^2/4\kappa,\quad b=\tfrac{1-e^{-\kappa\tau}}\kappa\\
 &\text{Heat equation:} && u_t=\lambda u_{xx}\ \Rightarrow\ u=\textstyle\int\frac{e^{-(x-s)^2/4\lambda t}}{\sqrt{4\pi\lambda t}}u_0(s)\dd s,\\
 & && u=\E[u_0(x+\sqrt{2\lambda}B_t)]\\
 & && u_0=\ind_{(a,b)}:\ u=\Phi\bigl(\tfrac{b-x}{\sqrt{2\lambda t}}\bigr)\\
 & && \quad{}-\Phi\bigl(\tfrac{a-x}{\sqrt{2\lambda t}}\bigr)\\
-&\text{Euler--Maruyama:} && X_{i+1}=X_i+\mu h+\sigma\sqrt hZ_i;\ \text{strong order }\tfrac12,\ \text{weak order }1\\
+&\text{Euler--Maruyama:} && X_{i+1}=X_i+\mu h+\sigma\sqrt hZ_i;\ \text{strong order }\tfrac12,\text{ weak }1\\
 &\text{Milstein:} && +\tfrac12\sigma\sigma'(\Delta B_i^2-h);\ \text{strong order }1
 \end{align*}
 \end{keyformulas}

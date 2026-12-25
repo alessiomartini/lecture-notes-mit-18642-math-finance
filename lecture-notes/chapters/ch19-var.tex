@@ -402,7 +402,7 @@ The following example, ours, shows that gamma can matter even for one day. Let t
 For $\Gamma<0$ the loss $L=-\Delta P=\tfrac12|\Gamma|x^2-\delta x$ satisfies $L\le\ell$ iff $x_-\le x\le x_+$ with $x_\pm=\bigl(\delta\pm\sqrt{\delta^2+2|\Gamma|\ell}\bigr)/|\Gamma|$. The exact $\mathrm{VaR}_\beta$ is the unique root $\ell$ of $\Phi(x_+)-\Phi(x_-)=\beta$. For $\delta=0$, $\mathrm{VaR}_\beta=\tfrac12|\Gamma|\,\chi^2_{1,\beta}$, with $\chi^2_{1,\beta}$ the $\beta$-quantile of the $\chi^2_1$ law ($6.635$ for $\beta=99\%$).
 \end{proposition}
 \begin{proof}
-Solve the quadratic inequality; the loss is increasing in $\ell$ so the equation has one root. For $\delta=0$, $L=\frac12|\Gamma|x^2$ and $x^2\sim\chi^2_1$.
+Solve the quadratic inequality; the left side is increasing in $\ell$, so the equation has one root. For $\delta=0$, $L=\frac12|\Gamma|x^2$ and $x^2\sim\chi^2_1$.
 \end{proof}
 \begin{center}\small
 \begin{tabular}{@{}lcccc@{}}
@@ -450,7 +450,7 @@ Position limits (``how much is too much?'' \ts{13}{7}{4:13}), capital, and the d
 \end{finance}
 
 \subsection{Back-testing}
-A \emph{back-test} compares the VaR computed at time $t$ with the realised P\&L at $t+1$ (slide~101). Reasons: it is required by regulators; it is a reality check on the calculation; it finds errors; it detects changes of the risk profile. The counting test (the binomial law of the number of exceedances, with rejection at $5\%$) is in \cref{ch08:sec-estimation}; we add its likelihood-ratio version, which is the one used in the literature.
+A \emph{back-test} compares the VaR computed at time $t$ with the realised P\&L at $t+1$ (slide~101). Reasons: it is required by regulators; it is a reality check on the calculation; it finds errors; it detects changes of the risk profile. The counting test (the binomial law of the number of exceedances, with rejection at $5\%$) is in \cref{ch08:sec-backtest}; we add its likelihood-ratio version, which is the one used in the literature.
 
 \begin{proposition}[Kupiec's unconditional-coverage test; not discussed in class]\label{ch19:prop-kupiec}
 If the VaR at level $\beta$ is correct and exceedances are independent, then in $n$ days the number $N$ of exceedances is $\mathrm{Bin}(n,p)$ with $p=1-\beta$. The likelihood-ratio statistic of $H_0\colon p=1-\beta$ against a free exceedance probability, $\hat p=N/n$,
@@ -459,7 +459,7 @@ If the VaR at level $\beta$ is correct and exceedances are independent, then in 
 \]
 is asymptotically $\chi^2_1$ under $H_0$ (Wilks' theorem), and one rejects when it exceeds $3.84$ ($5\%$) or $6.63$ ($1\%$).
 \end{proposition}
-Applications: the IPC example of \cref{ch19:rem-eight} ($N=8$, $n=520$): $\mathrm{LR}=1.31$, $p$-value $0.25$, not rejected. The $12$ exceedances in $500$ days of the counting test in \cref{ch08:sec-estimation}: $\mathrm{LR}=7.11$, $p=0.008$, rejected, consistent with the $0.5\%$ tail probability found there. Five exceedances in $250$ days: $\mathrm{LR}=1.96$, $p=0.16$: not rejected, although the expected count is $2.5$: a year of data cannot tell a good $99\%$ model from a moderately bad one.
+Applications: the IPC example of \cref{ch19:rem-eight} ($N=8$, $n=520$): $\mathrm{LR}=1.31$, $p$-value $0.25$, not rejected. The $12$ exceedances in $500$ days of the counting test in \cref{ch08:sec-backtest}: $\mathrm{LR}=7.11$, $p=0.008$, rejected, consistent with the $0.5\%$ tail probability found there. Five exceedances in $250$ days: $\mathrm{LR}=1.96$, $p=0.16$: not rejected, although the expected count is $2.5$: a year of data cannot tell a good $99\%$ model from a moderately bad one.
 
 \begin{finance}[The regulatory traffic light; not discussed in class]\label{ch19:fin-basel}
 The Basel back-test of the 1990s uses $n=250$ days of $99\%$ VaR. With $p=1\%$, $\Prob(N\le4)=89.2\%$, $\Prob(N\le9)=99.97\%$ and $\Prob(N\ge10)=0.025\%$ (our computation), so the \emph{green zone} is $0$--$4$ exceptions, the \emph{yellow zone} $5$--$9$ and the \emph{red zone} $10$ or more; the capital multiplier applied to the VaR increases from $3$ in the green zone through the yellow zone to $4$ in the red zone (from memory of the 1996 amendment; the reader should check the figures against the Basel text). The 10-day, $99\%$ horizon is obtained from one-day figures by $\sqrt{10}$, with the caveats of \cref{ch08:prop-autocorr}. The later tightening to stressed VaR and expected shortfall is in \cref{ch08:sec-estimation}.

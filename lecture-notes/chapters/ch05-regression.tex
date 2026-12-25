@@ -1014,7 +1014,7 @@ names change from one regression problem to another \ts{24}{8}{46:42}.
 \textbf{Fit} ($p=9$ with intercept): $R^2=0.630$, $R^2_{\text{adj}}=0.583$, $\hat\sigma=0.724$ on 63 degrees of freedom,
 $F=13.4$. Significant: \texttt{lcavol} ($t=5.21$) and \texttt{svi} ($t=2.95$); \texttt{lweight} borderline ($p=0.07$). The pairs
 plot already shows the strong \texttt{lpsa}--\texttt{lcavol} relation \ts{24}{8}{48:48}. Standardising the covariates
-leaves every $t$ value unchanged (\cref{ch05:sec-standard}) \ts{24}{8}{57:24}.
+leaves the $t$ value of every slope unchanged (\cref{ch05:sec-standard}) \ts{24}{8}{57:24}.
 
 \textbf{Diagnostics.} Studentised residuals: unimodal, symmetric, within the Q--Q band except case 39 ($-3.06$). Hat
 values: cases 32 ($0.41$) and 74 ($0.33$) exceed $3p/n=0.375$ or come close, against an average $p/n=0.125$. Cook's
@@ -1196,8 +1196,8 @@ parts. Diagnostics: influential weeks 2016-11-11 (studentised residual $-4.8$), 
 ($-5.8$); the COVID week 2020-03-20 has hat value $0.135$ against $p/n=0.008$. The curvature tests are all significant
 at 5\% ($p\approx0.02$--$0.04$): some non-linearity in the market response.
 
-\textbf{$z$-scores.} Regressing on standardised index returns reproduces every $t$ value and $R^2$; only the scale of the
-coefficients and the intercept change.
+\textbf{$z$-scores.} Regressing on standardised index returns reproduces the $t$ value of every slope and $R^2$; only the scale of the
+coefficients and the intercept (with its $t$ value) change.
 
 \textbf{PCA of the regressors} \ts{24}{11}{43:42}: the four standardised index returns have PC variances in proportions
 $90.9\%$, $6.5\%$, $2.3\%$, $0.3\%$ (cumulative $97.4\%$ with two, $99.7\%$ with three). PC1 has equal loadings

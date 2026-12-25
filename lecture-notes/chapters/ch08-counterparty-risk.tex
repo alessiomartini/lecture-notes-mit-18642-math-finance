@@ -308,7 +308,7 @@ The same logic applied to \emph{our own} default gives a \emph{liability} CVA \t
 our default time and $\bar R$ our recovery, the slides write
 \[
   \mathrm{CVA}_{\mathrm{MNE}} = -\E_0^{\Q}\!\left[\ind_{\{\bar\tau\le T\}}\,
-      \frac{(V_{\bar\tau-}-C_{\bar\tau-})^-\,(1-\bar R_{\bar\tau})}{\beta_{\bar\tau}}\right]
+      \frac{\min(V_{\bar\tau-}-C_{\bar\tau-},0)\,(1-\bar R_{\bar\tau})}{\beta_{\bar\tau}}\right]
   = \E_0^{\Q}\!\left[\ind_{\{\bar\tau\le T\}}\,
       \frac{(C_{\bar\tau-}-V_{\bar\tau-})^+\,(1-\bar R_{\bar\tau})}{\beta_{\bar\tau}}\right]\ \ge 0 .
 \]
@@ -316,7 +316,7 @@ This is a \emph{benefit}: if we default while owing money, we pay only a fractio
 \emph{debit valuation adjustment} (DVA) \ts{13}{26}{22:27}.
 
 \begin{coursenote}[Sign convention on slide~6 of \file{lecnote26}]
-For the displayed formula to be a benefit, $(x)^-$ must be read as $\min(x,0)\le0$, as Tang explains
+The slide writes $(V-C)^-$ in the first formula. For it to be a benefit, $(x)^-$ must be read as $\min(x,0)\le0$, as written here, as Tang explains
 (``the positive sign becomes a negative sign''). With the other common convention $x^-=\max(-x,0)$ the
 formula would carry the opposite sign. The right-hand side above avoids the ambiguity.
 \end{coursenote}
@@ -499,7 +499,7 @@ both are used heavily by regulators and in counterparty risk.
 \end{axis}
 \end{tikzpicture}
 \caption{Same VaR, different tails (in the spirit of slide~8 of \file{lec10}; numbers not from the course). Red:
-$N(0,1.24^2)$. Blue: $97\%\ N(0,1)+3\%\ N(5,0.3^2)$, a book that usually makes small gains but occasionally
+$N(0,1.24^2)$. Blue: $97\%\ N(0,1)+3\%\ N(5,0.3^2)$, a book that usually makes moderate gains or losses but occasionally
 loses a lot. Both have $\mathrm{VaR}_{95\%}=2.04$, but the blue $\mathrm{ES}_{95\%}$ is $3.96$ against $2.56$:
 VaR does not see what lies beyond the quantile.}\label{ch08:fig-fattail}
 \end{figure}
@@ -618,7 +618,7 @@ $\bm\delta=(3000,4000,2000,1000)$ in CAC, DAX, IBEX, EURO STOXX, the P\&L of day
 $\Delta P_i=\sum_j\delta_j\,(v_i^j-v_{i-1}^j)/v_{i-1}^j$. For a window of $n=500$ days (two years), sort the
 losses: the $99\%$ VaR is the 5th worst ($1\%$ of $500$) and the $99\%$ ES the mean of the 4 worst; the $97.5\%$ VaR
 is the 12th worst and the ES the mean of the 11 worst \ts{24}{10}{27:07}. (Some include the VaR scenario itself in
-the average; the market convention is to exclude it \ts{24}{10}{28:10}.)
+the average; the market convention is to exclude it; with \cref{ch08:def-vares} applied to the empirical law one would get the 6th worst loss as $99\%$ VaR and the mean of the 5 worst as ES \ts{24}{10}{28:10}.)
 
 \textbf{Results} (slides 14--15; checked against the listed 12 largest losses):
 \begin{center}\small
@@ -658,7 +658,7 @@ must be $-[N^{-1}(\beta)]^2/2$, as on slide~11 and in \cref{ch08:prop-normal}. T
 computed with the correct formula ($2.665\times96.6$); the misprinted one would give $376$.
 \end{coursenote}
 
-\subsection{Back-testing}
+\subsection{Back-testing}\label{ch08:sec-backtest}
 A VaR model can be tested by counting \emph{exceptions}, days on which the realised loss exceeded the VaR
 \ts{24}{10}{30:15}. If the model is right, exceptions are independent Bernoulli trials with probability
 $p=1-\beta$, so the number $N$ of exceptions in $n$ days is $\mathrm{Bin}(n,p)$ and
@@ -718,8 +718,8 @@ which vanishes at $\alpha_\beta=\mathrm{VaR}_\beta(x)$. There
   \int[f-\alpha_\beta]^+p\dd y=\int_{f\ge\alpha_\beta}f\,p\dd y-\alpha_\beta\bigl(1-\psi(x,\alpha_\beta)\bigr)
   =(1-\beta)\mathrm{ES}_\beta-\alpha_\beta(1-\beta),
 \]
-so $F_\beta(x,\alpha_\beta)=\alpha_\beta+\mathrm{ES}_\beta-\alpha_\beta=\mathrm{ES}_\beta$ (slides 18--20). If $f$ is jointly
-convex in $(x,\alpha)$, so is $[f-\alpha]^+$ and hence $F_\beta$; minimising first over $\alpha$ and then over $x$ is
+so $F_\beta(x,\alpha_\beta)=\alpha_\beta+\mathrm{ES}_\beta-\alpha_\beta=\mathrm{ES}_\beta$ (slides 18--20). If $f(x,y)$ is
+convex in $x$, then $f-\alpha$ is jointly convex in $(x,\alpha)$, so are $[f-\alpha]^+$ and hence $F_\beta$; minimising first over $\alpha$ and then over $x$ is
 the same as minimising jointly.
 \end{proof}
 With $S$ equally likely scenarios $y_s$ (historical or simulated) and linear losses $f(x,y_s)=-x\T r_s$, the problem
@@ -847,8 +847,8 @@ moved to semi-annual recalibration \ts{24}{10}{1:13:11}.
 \paragraph{Large positions} (slide~28). Big positions take longer to unwind, which is liquidity risk again. One
 approach scales the MPOR with the position size, $\Delta T=\Delta T_0\max(1,N/N_0)$; since IM grows like
 $N\sqrt{\Delta T}$, beyond $N_0$ one gets $\mathrm{IM}\propto N^{3/2}$. Another adds a concentration add-on
-$W(\bm\delta)\,\bm\delta\T C\bm\delta$ with $W$ increasing (e.g.\ piecewise linear). Both keep the IM convex in the
-position.
+$W(\bm\delta)\,\bm\delta\T C\bm\delta$ with $W$ increasing (e.g.\ piecewise linear). The first keeps the IM convex in the
+position; the second does if $W$ is also convex (and non-negative).
 
 % ==================================================================
 \section{Multilateral optimisation of initial margin}\label{ch08:sec-opt}
@@ -1019,8 +1019,8 @@ For the Gurobi example, $\max 5x_1+8x_2$ subject to $x_1+x_2\le5$, $3x_1+7x_2\le
 \end{exercise}
 
 \begin{exercise}[Nearly parallel risks (not from the course)]
-For $A_\varepsilon=\bigl(\begin{smallmatrix}1&1\\ 1/3+\varepsilon&1/3\end{smallmatrix}\bigr)$ solve $A_\varepsilon(x,y)\T=(1,b)\T$
-and show that $x=(b-1/3)/\varepsilon$. Compute the condition number of $A_\varepsilon$ for small $\varepsilon$ and explain the
+For $A_\varepsilon=\bigl(\begin{smallmatrix}1&1\\ 0.333+\varepsilon&0.333\end{smallmatrix}\bigr)$ solve $A_\varepsilon(x,y)\T=(1,b)\T$
+and show that $x=(b-0.333)/\varepsilon$. Compute the condition number of $A_\varepsilon$ for small $\varepsilon$ and explain the
 three solutions of slide~39. How would you regularise the problem (e.g.\ a small penalty $\eta\|x\|^2$)?
 \end{exercise}
 

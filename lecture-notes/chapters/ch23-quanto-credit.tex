@@ -72,8 +72,8 @@ parity), $F(t,T)=S_te^{(r_d-r_f)(T-t)}=\E_t[S_T]$ -- itself an instance of \cref
 $N_1=1$ (cash) and $N_2=P^D(\cdot,T)$, as recorded in the numeraire table of \cref{ch:counterparty}.
 
 For the rest of the chapter, following the slides, interest rates are set to zero, $r_d=r_f=0$, so that the only
-driver of $S_t$ is the credit event: this isolates the ``quanto credit'' effect from the ordinary FX quanto
-adjustment of \cref{ch23:eq-gk}, which is unaffected by anything in this chapter and is recovered by simply adding
+driver of $S_t$ is the credit event: this isolates the ``quanto credit'' effect from the ordinary interest-rate-differential
+drift of \cref{ch23:eq-gk}, which is unaffected by anything in this chapter and is recovered by simply adding
 back $r_d-r_f$ to every drift below.
 
 \begin{finance}[The FX betting game]
@@ -244,7 +244,7 @@ $J$ if a jump occurred by $T$ ($\tau\le T$) and $0$ otherwise. Exponentiate.
 Take $h=0.05$, $J=-0.30$ (a $30\%$ devaluation on default, roughly the order of magnitude of the Argentine peso
 move of slide 18), $T=3$, $S_0=1$. Monte Carlo with $6\times10^6$ paths of $\tau\sim\mathrm{Exp}(h)$ and
 \cref{ch23:eq-Spath} gives $\widehat\E[S_T]=0.99997$, matching the required value $S_0=1$ to four significant
-figures (computed for these notes; ). The exact identity
+figures (computed for these notes). The exact identity
 $\E[S_T]=1$ can also be checked analytically by splitting the expectation on $\{\tau>T\}$ and $\{\tau\le T\}$ and
 integrating $\varphi(0,\tau)=he^{-h\tau}$ against \cref{ch23:eq-Spath}; both routes agree.
 \end{example}
@@ -283,12 +283,13 @@ $0.89470$ from $6\times10^6$ paths -- agreement to three decimals.
 $P_e/S_0=e^{-h e^JT}$ rather than $e^{-hT}$: the EUR bond is priced with an \emph{effective hazard rate}
 $h_{\mathrm{eff}}=he^J$ once expressed in USD. If EUR devalues on default ($J<0$, $e^J<1$), $h_{\mathrm{eff}}<h$
 and $P_e/S_0>P_u$: in USD terms the EUR bond looks \emph{less} risky than the USD bond of the same issuer, because
-its payoff is worth relatively little exactly in the states where default has happened -- the market has less to
-lose, in USD, from that scenario. This is the quanto adjustment for credit: the raw survival probability $e^{-hT}$
+in the states where the issuer survives, EUR drifts up against USD (the compensation for the fall at default), so the
+surviving EUR payoff is worth more in USD. (In default both bonds pay zero.) This is the quanto adjustment for credit: the raw survival probability $e^{-hT}$
 is corrected by $e^J$ to account for the correlation between the default event and the currency of the payoff. It
-matches the qualitative content of the Italy example of \cref{ch23:sec-italy}: everything else equal, a devaluing
+is one ingredient of the Italy example of \cref{ch23:sec-italy}: everything else equal, a devaluing
 local-currency bond should trade with a \emph{lower} USD-equivalent implied hazard rate than the hard-currency
-bond of the same issuer -- exactly the pattern the slides point to (EUR spread below USD spread once basis-adjusted).
+bond of the same issuer . The chart on slide 14 shows the opposite order (EUR five-year spread above the USD one), so this effect
+alone does not explain the data.
 \end{intuition}
 
 \begin{exercise}[Sign of the quanto adjustment, not from the course]\label{ch23:ex-sign}
@@ -304,7 +305,7 @@ size of the quanto adjustment to the credit spread (defined as $-\tfrac1T\log P$
 \end{exercise}
 
 \subsection{The replicating portfolio}\label{ch23:sec-replicate}
-Sell one $U$ bond and buy $N_E(t)=P_u(t,T)/P_e(t,T)$ $E$-bonds so that the portfolio costs $0$ at every rebalancing
+Sell one $U$ bond and buy $N_E(t)=P_u(t,T)/P_e(t,T)$ $E$-bonds so that the portfolio costs $0$ at every
 date; by \cref{ch23:eq-bondprices} (evaluated at $t$ instead of $0$, since \cref{ch23:prop-bondprices} only uses
 the survival probability from $t$ to $T$, hence holds for any $t<\tau$),
 \begin{equation}\label{ch23:eq-hedgeratio}
@@ -325,16 +326,18 @@ trivially. What makes this a genuine hedge, and not a tautology, is that the reb
 before default $\dd\log P_u(t,T)=h\,\dd t$ and $\dd\log P_e(t,T)=\dd\log S_t+he^J\dd t=h\,\dd t$ (by
 \cref{ch23:eq-logS} with the compensator drift), and both bonds jump to $0$ at $\tau$, so
 $\dd P_u/P_{u}=\dd P_e/P_{e}=h\,\dd t-\dd N_t$. Hence $-\dd P_u+N_E\,\dd P_e=0$: the gains of the position are
-identically zero, and the $N_E(t)$ $E$-bonds, rebalanced at no cost, replicate one $U$-bond.
+identically zero, and the $N_E(t)$ $E$-bonds replicate one $U$-bond (no rebalancing is even needed: see \cref{ch23:rem-dynamic}).
 \end{proof}
 This was checked numerically: with the parameters of \cref{ch23:ex-mc} and $T=3$, $N_E(0)=0.96187$
 ($=e^{h T(e^J-1)}$ since $S_0=1$); stepping $\Delta t=0.4$ forward with no default, both $P_u$ and $N_E(t)P_e(t,T)$
 were recomputed from \cref{ch23:eq-bondprices}--\eqref{ch23:eq-hedgeratio} and agreed to machine precision, confirming \cref{ch23:prop-replicate} directly rather than only through the algebraic
 cancellation in the proof.
 
-\begin{remark}[Why this is harder than static replication]\label{ch23:rem-dynamic}
-$N_E(t)$ depends on $t$ (through the remaining maturity) and on $S_t$ (through the $1/S_t$ factor): the hedge must
-be \emph{continuously rebalanced}, unlike a naive static forward hedge. It also depends on $h$ and $J$: how many
+\begin{remark}[When the hedge is static, and when it is not]\label{ch23:rem-dynamic}
+In \eqref{ch23:eq-hedgeratio} $t$ and $S_t$ both appear, and in class the hedge is said to be \emph{continuously rebalanced}. In this
+minimal model, however, before default $S_t=S_0e^{h(1-e^J)t}$, and the two dependences cancel: $N_E(t)=\frac1{S_0}e^{-h(1-e^J)T}$ is constant until
+default, so with zero recovery the hedge is static. Rebalancing is needed as soon as $S$ has a diffusion part or $R>0$ (\cref{ch23:rem-Rgt0}).
+The ratio depends on $h$ and $J$: how many
 EUR bonds are needed to hedge one USD bond depends on both the issuer's credit riskiness and the size of the FX
 move it would trigger, not only on the current spot or forward FX rate. This is the chapter's central point: an
 FX forward, which prices only the correlation-free part of the FX/credit relationship, cannot replicate a
@@ -384,7 +387,7 @@ $0.92102$ (MC).
 
 \begin{remark}[Exact replication is lost]\label{ch23:rem-Rgt0}
 With $R>0$ the ratio $P_u^R(t,T)/P_e^R(t,T)$ no longer has the clean multiplicative form of
-\cref{ch23:eq-hedgeratio} (the $R$ and $(1-R)e^{-h(\cdot)T}$ terms scale differently with $S_t$ and with $T-t$), so
+\cref{ch23:eq-hedgeratio} (the $R$ and $(1-R)e^{-h(\cdot)(T-t)}$ terms scale differently with $T-t$), so
 the zero-cost ratio $P_u^R/P_e^R$ no longer matches the two bonds' jumps at default, and a portfolio of the two bonds
 alone is no longer a hedge. The model is still complete (one jump, one risky hedge instrument): holding
 $N_E(t)=\Delta P_u^R/\Delta P_e^R$ $E$-bonds, the ratio of the jumps at default
@@ -452,12 +455,8 @@ and \cref{ch23:prop-bondprices} says precisely that $\Q_S(\tau>T)=e^{-he^JT}\ne 
 \emph{less} likely under the EUR-numeraire measure $\Q_S$ than under $\Q$ when $J<0$ (EUR weakens on default) --
 because $\Q_S$ tilts probability towards paths on which $S_T$ is large, i.e.\ towards the surviving, no-jump
 scenario. This is exactly the same mechanism as the FX-forward row of the numeraire table in
-\cref{ch08:sec-martingale}, $F_{FX}(t,T)=S_{FX}(t)P^F(t,T)/P^D(t,T)$, except that here the ``foreign bond'' $P^F$ is
-itself default-risky and its numeraire property breaks down exactly at $\tau$ (it is only a valid numeraire, i.e.\
-strictly positive, on $\{t<\tau\}$) -- the same obstruction \cref{ch08:sec-martingale} met when trying to use the
-risky annuity $\tilde A_j$ as a numeraire for the CDS survival measure, and resolved there the same way: work with
-$\ind_{\{t<\tau\}}$ times the relevant traded quantity, which \emph{is} a genuine $\Q$-martingale even though the
-numeraire itself is not always positive.
+\cref{ch08:sec-martingale}, $F_{FX}(t,T)=S_{FX}(t)P^F(t,T)/P^D(t,T)$; the numeraire used here is $S_t$ itself, which is always positive, so there is no obstruction at $\tau$ (it would arise if the
+defaultable EUR bond were the numeraire, as for the risky annuity of \cref{ch08:sec-martingale}).
 
 \begin{intuition}[Quanto adjustment = change of measure]
 Every ``quanto adjustment'' in this course -- FX quanto options, quanto CDS here -- is a change of numeraire from

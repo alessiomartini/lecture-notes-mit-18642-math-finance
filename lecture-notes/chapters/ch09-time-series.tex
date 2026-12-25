@@ -192,7 +192,7 @@ Every zero-mean covariance-stationary series $\{X_t\}$ can be written
   X_t=V_t+S_t,\qquad S_t=\sum_{i=0}^{\infty}\psi_i\,\eta_{t-i},
 \end{equation}
 where $\psi_0=1$, $\sum_i\psi_i^2<\infty$; $\{\eta_t\}$ is \emph{white noise}, i.e.\ $\E[\eta_t]=0$,
-$\E[\eta_t^2]=\sigma^2$, $\E[\eta_t]\eta_s=0$ for $t\ne s$; $\{V_t\}$ is \emph{linearly deterministic} (a linear
+$\E[\eta_t^2]=\sigma^2$, $\E[\eta_t\eta_s]=0$ for $t\ne s$; $\{V_t\}$ is \emph{linearly deterministic} (a linear
 combination of its own past with constant coefficients predicts it exactly); and
 $\E[\eta_tV_s]=0$ for all $t,s$ \ts{24}{12}{38:24}\ts{13}{8}{31:40}.
 \end{theorem}
@@ -298,7 +298,7 @@ $\phi(L)=1-\phi_1L-\dots-\phi_pL^p$ and $\theta(L)=1+\theta_1L+\dots+\theta_qL^q
 \[
   \phi(L)(X_t-\mu)=\theta(L)\eta_t,\qquad\text{and}\qquad X_t=\mu+\psi(L)\eta_t,\quad \psi(L)=\frac{\theta(L)}{\phi(L)}
 \]
-is the Wold decomposition, when $\phi(L)$ is invertible \ts{24}{12}{59:35}\ts{13}{8}{46:17}.
+is the Wold decomposition, when $\phi(L)$ is invertible and $\theta(z)$ has no root inside the unit disc \ts{24}{12}{59:35}\ts{13}{8}{46:17}.
 \end{definition}
 
 The sign convention of the moving-average part is ``$+\theta_j$'' (as in R); some texts use ``$-\theta_j$''.
@@ -554,8 +554,8 @@ eventually raises the level by $2$ (\cref{fig:ar2}).
   \addplot+[ycomb,thick,mark=*,mark size=1.5pt,color=defcol] coordinates {(0,1.0) (1,0.6667) (2,0.1667) (3,-0.1667) (4,-0.25) (5,-0.1667) (6,-0.0417) (7,0.0417) (8,0.0625) (9,0.0417) (10,0.0104) (11,-0.0104) (12,-0.0156) (13,-0.0104) (14,-0.0026) (15,0.0026) (16,0.0039) (17,0.0026) (18,0.0007) (19,-0.0007) (20,-0.001)};
 \end{axis}
 \end{tikzpicture}
-\caption{Autocorrelation of the AR(2) with $\phi=(1,-0.5)$: a damped cosine of period $8$ under the
-envelope $\pm(1/\sqrt2)^k$ (dashed).}\label{fig:ar2}
+\caption{Autocorrelation of the AR(2) with $\phi=(1,-0.5)$: a damped cosine of period $8$, decaying
+like $\pm(1/\sqrt2)^k$ (dashed; the exact envelope is $1.054$ times this).}\label{fig:ar2}
 \end{figure}
 
 \begin{casestudy}[A cycle in the monthly yield changes (2013 Case Study~3)]\label{ch09:cs-3b}
@@ -791,7 +791,7 @@ $\Gamma_k=\E[(\bm X_t-\bm\mu)(\bm X_{t-k}-\bm\mu)\T]$, whose $(j,j')$ entry is $
 \emph{not}, and $\Gamma_{-k}=\Gamma_k\T$: the lags of series $j'$ may be correlated with series $j$ without the converse
 \ts{13}{11}{36:04}. If $[\Gamma_k]_{jj'}\ne0$ for some $k>0$ one says that $X_{j'}$ \emph{leads} $X_j$ (its past carries information
 about $X_j$); if each leads the other there is \emph{feedback} \ts{13}{11}{37:08}. This is the idea of
-\emph{Granger causality} (Granger and Engle received the Nobel prize for it): lags of one variable help predict another. It is
+\emph{Granger causality} (in class: ``Granger and Engle received the Nobel prize for it''; the 2003 prize was for cointegration, Granger, and ARCH, Engle): lags of one variable help predict another. It is
 predictability, not causation in a philosophical sense.
 
 The \emph{multivariate Wold theorem} holds verbatim with matrices:
@@ -848,7 +848,7 @@ the converse is the same computation backwards. Thus the eigenvalues of $A$ are 
 If (i) holds, $\bm Z_t-\bm\mu_Z=\sum_{k\ge0}A^k\bm F_{t-k}$ converges because the spectral radius of $A$ is $<1$ (so $\|A^k\|$ decays
 geometrically), and reading off the first block gives the expansion. Taking expectations in \eqref{ch09:eq-var} gives $\bm\mu=\bm C+\sum\Phi_j\bm\mu$.
 \end{proof}
-The characteristic polynomial $\det(I_m-\Phi_1z-\dots-\Phi_pz^p)$ has degree $mp$, hence $mp$ roots
+The characteristic polynomial $\det(I_m-\Phi_1z-\dots-\Phi_pz^p)$ has degree at most $mp$ (exactly $mp$ if $\det\Phi_p\ne0$), hence at most $mp$ roots
 \ts{13}{11}{53:06}; the mean-adjusted series satisfies $\bm X_t-\bm\mu=\sum_j\Phi_j(\bm X_{t-j}-\bm\mu)+\bm\eta_t$
 \ts{13}{11}{55:13}. The scalar case $m=1$ is \cref{ch09:thm-ar-stat}, and its proof-by-eigenvalue is
 \cref{ch09:rem-companion}.
@@ -892,14 +892,14 @@ linked only through the correlation $\Sigma$ of their errors \ts{13}{11}{59:41}.
 \paragraph{Component-wise least squares.} Fit each equation separately,
 $\hat{\bm\beta}^{(j)}=(Z\T Z)^{-1}Z\T\bm y^{(j)}$, that is $\hat B=(Z\T Z)^{-1}Z\T Y$, take the residual matrix
 $\hat E=Y-Z\hat B=(I_n-Z(Z\T Z)^{-1}Z\T)Y$, and estimate the innovation covariance by
-$\hat\Sigma=\hat E\T\hat E/(n-mp-1)$ (unbiased entry by entry; the lecture notes divide by $n-pm$) \ts{13}{11}{1:04:58}.
+$\hat\Sigma=\hat E\T\hat E/(n-mp-1)$ (the usual degrees-of-freedom correction, not exactly unbiased here since the regressors are lagged responses; the lecture notes divide by $n-pm$) \ts{13}{11}{1:04:58}.
 Treating the equations separately looks wasteful, since the errors are correlated. It is not:
 
 \begin{theorem}[Optimality of component-wise OLS]\label{ch09:thm-varols}
 For a VAR($p$) with unrestricted coefficient matrices,
 \begin{enumerate}[(i)]
   \item component-wise OLS equals the generalised least-squares (GLS) estimator for the
-      whole system with any innovation covariance $\Sigma$, hence is BLUE (Gauss--Markov, \cref{ch05:thm-gm}, and \cref{ch05:sec-gls});
+      whole system with any innovation covariance $\Sigma$, so nothing is lost by ignoring the correlation of the errors (\cref{ch05:sec-gls}). [In class: BLUE by Gauss--Markov, \cref{ch05:thm-gm}. That theorem needs regressors independent of all the errors, while here they are lagged responses: the estimator is biased in finite samples, and consistent and asymptotically efficient in the stationary case];
   \item with Gaussian
       innovations it is the maximum-likelihood estimator of $B$, and the MLE of $\Sigma$ is $\tilde\Sigma=\hat E\T\hat E/n$
       \ts{13}{11}{1:06:58}.
@@ -993,7 +993,7 @@ Differencing removes non-stationarity but discards information about the \emph{l
 
 \subsection{Definition and examples}
 A process $\{\bm X_t\}$ is \emph{integrated of order $d$}, $I(d)$, if $(1-L)^d\bm X_t$ is stationary. If it has a VAR representation
-$\Phi(L)\bm X_t=\bm\eta_t$ then $\Phi(L)=(1-L)^d\Phi^*(L)$ with $\Phi^*$ describing the stationary VAR($p-d$) of $\Delta^d\bm X_t$
+$\Phi(L)\bm X_t=\bm\eta_t$ then $\Phi(L)=(1-L)^d\Phi^*(L)$ with $\Phi^*$ describing the stationary VAR($p-d$) of $\Delta^d\bm X_t$, if there is no cointegration (otherwise $(1-L)$ does not factor out, see \cref{ch09:sec-vecm})
 \ts{13}{12}{12:43}. The point is that all the components may be $I(1)$ without the vector being ``jointly'' $I(1)$: linear
 combinations of the levels may be stationary \ts{13}{12}{14:47}.
 
@@ -1013,8 +1013,8 @@ assets that must be valued alike: spot and futures, the same asset on two venues
 \end{finance}
 
 \subsection{The error-correction (VECM) representation}\label{ch09:sec-vecm}
-Let $\bm X_t$ follow a VAR($p$) \eqref{ch09:eq-var} and be $I(1)$. Subtract $\bm X_{t-1}$ from both sides, then add and subtract
-$(\Phi_1-I)\bm X_{t-2}$, then $(\Phi_2+\Phi_1-I)\bm X_{t-3}$, and so on \ts{13}{12}{27:08}. The result is
+Let $\bm X_t$ follow a VAR($p$) \eqref{ch09:eq-var} and be $I(1)$. Subtract $\bm X_{t-1}$ from both sides, then eliminate the levels from the last lag upwards: write
+$\bm X_{t-p}=\bm X_{t-p+1}-\Delta\bm X_{t-p+1}$, collect the terms in $\bm X_{t-p+1}$, and so on down to $\bm X_{t-1}$ (adding and subtracting $(\Phi_1-I)\bm X_{t-2}$ first, and so on, gives the equivalent form with the level term $\Pi\bm X_{t-p}$) \ts{13}{12}{27:08}. The result is
 \begin{equation}\label{ch09:eq-vecm}
   \begin{gathered}
   \Delta\bm X_t=\bm C+\Pi\,\bm X_{t-1}+\Gamma_1\Delta\bm X_{t-1}+\dots+\Gamma_{p-1}\Delta\bm X_{t-p+1}+\bm\eta_t,\\
@@ -1076,7 +1076,7 @@ to the residual (with different critical values).
 \subsection{Energy futures and crack spreads}\label{ch09:sec-crack}
 The lecture's example of cointegration uses futures on the CME from the Energy Information Administration: WTI crude oil (CL, quoted in dollars per barrel), RBOB
 gasoline and heating oil (both in cents per gallon), from 2006 to 2013, first-month contracts. A refinery ``cracks'' crude oil into gasoline, heating oil, jet fuel;
-multiplying the product prices by $42$ gallons per barrel puts inputs and outputs in the same units, and the products stay above crude, so the
+multiplying the product prices by $42$ gallons per barrel (and dividing by $100$ cents per dollar) puts inputs and outputs in the same units, and the products stay above crude, so the
 \emph{crack spreads} (product minus crude) represent the value added of refining \ts{13}{12}{18:54}. The class
 listed what drives the spread: cost of refining, supply and demand, seasonality (heating oil dearer in winter), and the refiner's profit
 \ts{13}{12}{23:02}; the spreads look stationary \ts{13}{12}{25:05}. The case note (not in the download) tests the levels with the Augmented Dickey--Fuller test:

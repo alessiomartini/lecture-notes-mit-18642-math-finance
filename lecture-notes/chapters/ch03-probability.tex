@@ -703,7 +703,7 @@ i.i.d.\ sample} (a product of densities of the same type, depending on the data 
 the \emph{sum}. Closure of the sum is a separate property (stability under convolution): $N+N$ is normal and Poisson+Poisson is
 Poisson, but a sum of exponentials is gamma and a sum of Bernoullis is binomial, although all are exponential families.
 Conversely the Cauchy law \emph{is} stable ($\bar X_n$ is again Cauchy) and yet is not an exponential family. Student's $t$ fails
-both tests: it has no fixed-dimension sufficient statistic and is not stable.
+both tests: it has no fixed-dimension sufficient statistic and, except for one degree of freedom (which is the Cauchy law) and the Gaussian limit, is not stable.
 \end{answer}
 
 \begin{exercise}[PS2 (2013), B-3: exponential families]\label{ch03:ex-expfam}
@@ -1736,7 +1736,7 @@ magnitude of potential loss, it \emph{increases} with the horizon.
         (These are not the author's numbers, which must use another parametrisation; the conclusion below does not depend on it.)
   \item $T\mu+z\sigma\sqrt T$ is minimal at $\sqrt T=-z\sigma/(2\mu)$, $T^*=(z\sigma/2\mu)^2\approx8.7$ years, where $h\approx56.5\%$. $h$ increases up to
         $T^*$ and then decreases, to 0 as $T\to\infty$, because the drift $T\mu$ beats the spread $\sigma\sqrt T$.
-  \item The argument picks horizons on the increasing branch of $h$, and a 0.1\% quantile ignores everything else: the
+  \item The author's figures increase up to $T=20$, but with these parameters $h$ falls again beyond $T^*\approx8.7$; and in any case a 0.1\% quantile ignores everything else: the
         probability of losing at all, $\Phi(-\mu\sqrt T/\sigma)$, falls with $T$, while the size of the worst outcomes grows. Whether time
         ``diversifies'' depends on the risk measure (and, for an investor, on utility: Samuelson's point), not on a single quantile.
 \end{enumerate}

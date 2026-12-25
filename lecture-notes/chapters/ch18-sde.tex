@@ -424,7 +424,7 @@ If the density $p(t,y)$ of $X_t$ is smooth and decays fast enough,
 \end{equation}
 \end{proposition}
 \begin{proof}
-For a smooth test function $g$ with compact support, taking expectations in \eqref{ch18:eq-dynkin} (the martingale term has mean zero) gives $\frac{\dd}{\dd t}\E[g(X_t)]=\E[\mathcal] L_tg(X_t)=\int\bigl(\mu g'+\tfrac12\sigma^2g''\bigr)p\,\dd y$. Integrating by parts once in the first term and twice in the second (no boundary terms) turns this into $\int g\,\mathcal L_t^*p\,\dd y$, while the left side is $\int g\,\partial_tp\,\dd y$. Since $g$ is arbitrary, \eqref{ch18:eq-fp} follows.
+For a smooth test function $g$ with compact support, taking expectations in \eqref{ch18:eq-dynkin} (the martingale term has mean zero) gives $\frac{\dd}{\dd t}\E[g(X_t)]=\E[\mathcal L_tg(X_t)]=\int\bigl(\mu g'+\tfrac12\sigma^2g''\bigr)p\,\dd y$. Integrating by parts once in the first term and twice in the second (no boundary terms) turns this into $\int g\,\mathcal L_t^*p\,\dd y$, while the left side is $\int g\,\partial_tp\,\dd y$. Since $g$ is arbitrary, \eqref{ch18:eq-fp} follows.
 \end{proof}
 The Fokker--Planck equation is a conservation law, $\partial_tp+\partial_yJ=0$ with probability current $J=\mu p-\tfrac12\partial_y(\sigma^2p)$: the drift transports probability and the noise diffuses it. It is the equation a physicist derives from the Langevin equation (Kramers--Moyal expansion), and it is the equation $u_t=\lambda u_{xx}$ of the two lectures, with $\lambda=\sigma^2/2$, when $\mu=0$ and $\sigma$ is constant. The backward equation is the adjoint of the forward one: it describes how the \emph{payoff} is smoothed, the forward one how the \emph{density} spreads. Examples:
 \begin{itemize}

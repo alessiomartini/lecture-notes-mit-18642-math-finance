@@ -142,7 +142,7 @@ For the rescaling, $\Cov(c^{-1/2}B(cs),c^{-1/2}B(ct))=c^{-1}\min(cs,ct)=\min(s,t
 Problem~2 (\cref{ch11:ex-scaling}); for the inversion, $st\min(1/s,1/t)=\min(t,s)$.
 \end{proof}
 
-Property (c) is the continuous-time image of \cref{ch04:ex-m1,ch04:ex-m2,ch04:ex-m4}: the same three martingales that
+Property (iii) is the continuous-time image of \cref{ch04:ex-m1,ch04:ex-m2,ch04:ex-m4}: the same three martingales that
 appeared for the random walk (sum, square minus $n\sigma^2$, exponential) survive the limit. The variance $t$ that
 appears in $B^2-t$ is the \emph{quadratic variation} of \cref{ch11:sec-paths}. The martingale $\exp(\lambda B-\lambda^2t/2)$ is
 the ancestor of the change of measure behind risk-neutral pricing (\cref{ch:bs}).
@@ -367,7 +367,7 @@ $\sum_k|\Pi_k|<\infty$, for instance the dyadic partitions \ts{24}{14}{1:06:57}\
 Write $\Delta_j=t_j-t_{j-1}$ and $\Delta_jB=B(t_j)-B(t_{j-1})\sim N(0,\Delta_j)$, independent over $j$. Then
 $\E[(\Delta_jB)^2]=\Delta_j$, $\Var[(\Delta_jB)^2]=3\Delta_j^2-\Delta_j^2=2\Delta_j^2$ (the fourth moment of $N(0,\Delta_j)$ is $3\Delta_j^2$), so
 \[
-  \E[Q]V_\Pi=\sum_j\Delta_j=T,\qquad
+  \E[QV_\Pi]=\sum_j\Delta_j=T,\qquad
   \Var\,QV_\Pi=2\sum_j\Delta_j^2\le2|\Pi|\sum_j\Delta_j=2|\Pi|\,T\xrightarrow[|\Pi|\to0]{}0 .
 \]
 For equally spaced points $QV_\Pi\eqd(T/n)\,\chi^2_n$ \ts{24}{14}{1:08:03}, mean $T$ and variance $2T^2/n$. Chebyshev's inequality gives
@@ -402,8 +402,9 @@ do not vanish as the grid is refined. Two corollaries.
 Almost surely $\sum_j|B(t_j)-B(t_{j-1})|\to\infty$ as $|\Pi|\to0$.
 \end{corollary}
 \begin{proof}
+Take first the dyadic partitions, along which the quadratic variation converges almost surely.
 $\sum_j\Delta_jB^2\le\max_j|\Delta_jB|\cdot\sum_j|\Delta_jB|$. The left side tends to $T>0$ and, by uniform continuity of the
-path, $\max_j|\Delta_jB|\to0$; hence the sum of absolute increments diverges.
+path, $\max_j|\Delta_jB|\to0$; hence the sum of absolute increments diverges and the total variation of the path is infinite. For a continuous path the sums over any partitions with $|\Pi|\to0$ tend to the total variation, so they diverge too.
 \end{proof}
 So one cannot define $\int f\dd B$ pathwise as a Riemann--Stieltjes integral, and the stochastic (It\^o) integral of \cref{ch:stochcalc} is needed.
 
@@ -470,7 +471,7 @@ reflected in the level $a$ from the first hitting time on. Then $\widetilde B$ i
 \end{lemma}
 The proof uses the \emph{strong Markov property}: at the stopping time $\tau_a$ the process $B(\tau_a+u)-B(\tau_a)$ is a new
 Brownian motion independent of the past $\mathcal F_{\tau_a}$; the Markov property of \cref{ch11:prop-elem}(ii) still holds when the fixed time $s$ is replaced by a
-stopping time, because $\tau_a$ can be approximated by discrete stopping times (\cref{ch04:thm-stopped}) (2013 note: ``the
+stopping time, because $\tau_a$ can be approximated by discrete stopping times (2013 note: ``the
 distribution of $B(t)-B(\tau_a)$ is not affected by the fact that we conditioned on $\tau_a<t$'') \ts{13}{17}{35:54}. Since $-B$ is
 also a Brownian motion, gluing the old path up to $\tau_a$ to the reflected new increment $-(B(\tau_a+u)-a)$ gives
 a process with the same law. The lemma is the statement that after touching the level the path is equally likely to go
@@ -647,7 +648,7 @@ on the reflection principle, for the path reflected \emph{in a level after the h
 
 \begin{finance}[A price that can go bankrupt]
 The lecture proposes absorbed Brownian motion as the price of an asset which is positive as long as the firm is viable, but stays at $0$
-once bankrupt \ts{24}{14}{34:50}. Structural credit models (Merton, Black--Cox; cf.\ \cref{ch:counterparty}) do exactly this: the
+once bankrupt \ts{24}{14}{34:50}. First-passage structural credit models (Black--Cox, unlike Merton's, where default can happen only at maturity; cf.\ \cref{ch:counterparty}) do exactly this: the
 probability of default before $t$ is a hitting probability, and the survival probability with $\sigma$-volatile assets started $x$ above the barrier
 is $2\Phi(x/(\sigma\sqrt t))-1$, a straightforward application of \eqref{ch11:eq-hitcdf}.
 \end{finance}
@@ -681,7 +682,7 @@ scale is $(\sigma/\mu)^2=9$ years, and for it the estimate $\hat\mu=X(T)/T$ has 
 \paragraph{One-step analysis.} Look at the increment $\Delta X=X(t+\Delta t)-X(t)=\mu\Delta t+\sigma\Delta B$ with
 $\Delta B\sim N(0,\Delta t)$ independent of the past. Then
 \begin{equation}\label{ch11:eq-onestep}
-  \E[\Delta] X=\mu\,\Delta t,\qquad \E[(\Delta X)^2]=\sigma^2\Delta t+(\mu\Delta t)^2=\sigma^2\Delta t+o(\Delta t),\qquad
+  \E[\Delta X]=\mu\,\Delta t,\qquad \E[(\Delta X)^2]=\sigma^2\Delta t+(\mu\Delta t)^2=\sigma^2\Delta t+o(\Delta t),\qquad
   \E[|\Delta X|^c]=o(\Delta t)\ \ (c>2)
 \end{equation}
 \ts{24}{14}{44:20}: to order $\Delta t$, only the mean and the variance of the
@@ -770,7 +771,7 @@ $1-u=(g(b)-g(x))/(g(b)-g(a))$: for $\mu>0$, $g(b)\to0$ and the limit is $g(x)/g(
 \begin{finance}[How likely is a losing streak? (numbers not from the course)]
 Take the parameters used in 2024 PS5 for a simulation, $\mu=0.30$ and $\sigma=0.40$, for the \emph{log} value of a strategy (the drift
 already includes any $-\sigma^2/2$ correction). The probability that its value ever falls by $0.2$ (about $18\%$ in level terms) below its running
-starting point, however long one waits, is $e^{-2\cdot0.30\cdot0.2/0.16}=e^{-0.75}=47\%$, even though the strategy has a positive expected return of
+starting point, however long one waits, is $e^{-2\cdot0.30\cdot0.2/0.16}=e^{-0.75}=47\%$, even though the strategy has a positive expected log return of
 $30\%$ per year. Positive drift protects in the long run but not from drawdowns: the minimum of the path is exponential with mean $\sigma^2/(2\mu)=0.27$.
 \end{finance}
 

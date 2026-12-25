@@ -14,7 +14,7 @@
 \smallskip
 \textbf{Files.} \file{MIT18\_S096F13\_lecnote24.pdf} (34 slides).
 \textbf{Problem sets.} None assigned on this topic in either year. The exercises (each after the section it practises) are marked \emph{(not from the course)}.
-\textbf{Additions of these notes} (marked as such where they occur): the full derivation of the HJM drift condition from Ito's lemma with every step spelled out (the slides state the result and sketch the computation in compressed notation); the explicit recovery of Ho--Lee, Vasicek/Hull--White and the impossibility of an exact CIR recovery as special cases of the HJM volatility structure; the real-world/risk-neutral distinction via Girsanov's theorem (\cref{ch:stochcalc}); a symmetric full derivation of the credit (hazard-rate) drift condition, of which the slides only pose the no-correlation special case as an exercise; and all numerical checks.
+\textbf{Additions of these notes} (marked as such where they occur): the full derivation of the HJM drift condition from Ito's lemma with every step spelled out (the slides state the result and sketch the computation in compressed notation); the explicit recovery of Ho--Lee, Vasicek/Hull--White as special cases (and of CIR as one with a random volatility) of the HJM volatility structure; the real-world/risk-neutral distinction via Girsanov's theorem (\cref{ch:stochcalc}); a symmetric full derivation of the credit (hazard-rate) drift condition, of which the slides only pose the no-correlation special case as an exercise; and all numerical checks.
 \end{sources}
 
 \section*{Motivation}
@@ -70,7 +70,7 @@ For (II), $f(t,\cdot)$ is continuous in $s$ near $s=t$, so $(\mathrm{II})=f(t,t)
 \[
   (\mathrm{I})=\int_t^T\alpha(t,s)\,\dd s\;h+\int_t^T\sigma(t,s)\,\dd s\;\Delta B_t+o(h)+O(h)\cdot h,
 \]
-where the upper limit was extended from $t+h$ to $t$ at a cost $O(h^2)$, and $\Delta B_t=B_{t+h}-B_t$ is the same shock for every $s$ (the interchange of the $\dd s$-integral and the stochastic increment is the stochastic Fubini theorem: valid here because $\sigma(t,s)$ is bounded and jointly measurable on the compact range $s\in[t,T]$). Collecting the $O(h)$ and $O(\sqrt h)$ terms and passing to the Ito differential gives \eqref{ch24:eq-dX}.
+where the upper limit was extended from $t+h$ to $t$ at a cost $O(h^{3/2})=o(h)$, and $\Delta B_t=B_{t+h}-B_t$ is the same shock for every $s$ (the interchange of the $\dd s$-integral and the stochastic increment is the stochastic Fubini theorem: valid here because $\sigma(t,s)$ is bounded and jointly measurable on the compact range $s\in[t,T]$). Collecting the $O(h)$ and $O(\sqrt h)$ terms and passing to the Ito differential gives \eqref{ch24:eq-dX}.
 \end{proof}
 \begin{coursenote}[Reading the slide's compressed derivation]
 The 2013 slide (which writes the drift as $\mu_{tT}$ instead of $\alpha(t,T)$) states $f(t,t)=r_t$ and writes $\dd X_t=-f_{tt}\dd t-\int_t^T\dd f_{ts}\,\dd s$, then substitutes \eqref{ch24:eq-hjmsde} under the integral sign in one line \ts{13}{24}{1:02:41}. The boundary term $-f(t,t)\dd t$ is right (the integration window $[t,T]$ loses its left end as $t$ advances), but the sign in front of the integral is a typo: it should be $+\int_t^T\dd f(t,s)\,\dd s$, as in \eqref{ch24:eq-dX}. The slide's next line, the bond-price SDE, has the correct signs and agrees with \eqref{ch24:eq-dZ}, so the typo does not propagate.
@@ -120,7 +120,7 @@ Verify \eqref{ch24:eq-hjmdrift} by direct substitution for the Ho--Lee case $\si
 \end{exercise}
 
 \subsection{The real-world drift and Girsanov's theorem}
-\Cref{ch24:thm-hjm} pins down the drift only under $\Q$. Under the physical measure $\Prob$, Girsanov's theorem (\cref{ch17:thm-girsanov2}) allows an arbitrary (adapted, technically admissible) market price of risk $\lambda_t$, with $\dd B_t=\dd B_t^{\Q}+\lambda_t\,\dd t$, so that
+\Cref{ch24:thm-hjm} pins down the drift only under $\Q$. Under the physical measure $\Prob$, Girsanov's theorem (\cref{ch17:thm-girsanov2}) allows an arbitrary (adapted, technically admissible) market price of risk $\lambda_t$, with $\dd B_t=\dd B_t^{\Q}+\lambda_t\,\dd t$ (sign chosen so that $\lambda_t>0$ gives bonds a positive excess return, since their volatility is $-\int_t^T\sigma$; in the notation of \cref{ch17:thm-girsanov2} this is $\theta=-\lambda$), so that
 \begin{equation}\label{ch24:eq-realdrift}
   \alpha^{\Prob}(t,T)=\alpha^{\Q}(t,T)-\sigma(t,T)\,\lambda_t=\sigma(t,T)\int_t^T\sigma(t,s)\,\dd s-\sigma(t,T)\,\lambda_t ,
 \end{equation}
@@ -175,11 +175,11 @@ Take $\sigma(t,T)=\sigma_0e^{-a(T-t)}$ for constants $\sigma_0,a>0$ (mean-revers
 which is \eqref{ch18:eq-ou} (\cref{ch18:sec-ou}) with a time-dependent, curve-fitting mean level; for a flat initial curve $f(0,T)\equiv r_0$ it approaches, for $t\gg1/a$, the stationary Vasicek SDE $\dd r_t=a(\theta_\infty-r_t)\dd t+\sigma_0\dd B_t$ with $\theta_\infty=r_0+\sigma_0^2/(2a^2)$.
 \end{proposition}
 \begin{proof}
-The volatility factorises as $\sigma(t,T)=e^{-a(T-t)}\sigma_0$, of the separable form $\sigma(t,T)=g(T)/g(t)\cdot\sigma_0$ with $g(u)=e^{au}$: this is exactly the structure that made the Ornstein--Uhlenbeck integrating-factor trick of \cref{ch18:sec-ou} work, and it is why exponential HJM volatility is the one choice that keeps the short rate Markovian (reducible to $r_t$ alone) among mean-reverting models. Writing $f(t,T)=f(0,T)+\int_0^t\alpha^\Q(u,T)\dd u+\sigma_0\int_0^te^{-a(T-u)}\dd B_u$ and specialising to $T=t$ gives, after differentiating in $t$ (details: differentiate $r_t=f(t,t)$ exactly as in the proof of \cref{ch24:lem-dX}, tracking both the moving argument and the stochastic integral's upper limit), the stated SDE; the flat-curve case matches \cref{ch18:fin-vasicek} with $\kappa=a$ after evaluating the $t\to\infty$ limit of the bracket, $a\theta_\infty=\partial_Tf(0,\cdot)|_{\text{flat}}+ar_0+\sigma_0^2/(2a)=ar_0+\sigma_0^2/(2a)$.
+The volatility factorises as $\sigma(t,T)=e^{-a(T-t)}\sigma_0$, of the separable form $\sigma(t,T)=g(t)/g(T)\cdot\sigma_0$ with $g(u)=e^{au}$: this is exactly the structure that made the Ornstein--Uhlenbeck integrating-factor trick of \cref{ch18:sec-ou} work, and it is why exponential HJM volatility is the one choice that keeps the short rate Markovian (reducible to $r_t$ alone) among mean-reverting models. Writing $f(t,T)=f(0,T)+\int_0^t\alpha^\Q(u,T)\dd u+\sigma_0\int_0^te^{-a(T-u)}\dd B_u$ and specialising to $T=t$ gives, after differentiating in $t$ (details: differentiate $r_t=f(t,t)$ exactly as in the proof of \cref{ch24:lem-dX}, tracking both the moving argument and the stochastic integral's upper limit), the stated SDE; the flat-curve case matches \cref{ch18:fin-vasicek} with $\kappa=a$ after evaluating the $t\to\infty$ limit of the bracket, $a\theta_\infty=\partial_Tf(0,\cdot)|_{\text{flat}}+ar_0+\sigma_0^2/(2a)=ar_0+\sigma_0^2/(2a)$.
 \end{proof}
 
-\begin{coursenote}[CIR is not an exact HJM special case]\label{ch24:cn-cir}
-The slides list CIR alongside Ho--Lee and Hull--White with no further comment \ts{13}{24}{1:02:13}, but CIR does \emph{not} embed into one-factor HJM the way the other two do: HJM's volatility $\sigma(t,T)$ in \eqref{ch24:eq-hjmsde} is a function of $(t,T)$ only, never of the (random) curve level, whereas CIR's $\sigma\sqrt{r_t}$ (\cref{ch18:sec-cir}) is level-dependent. A level-dependent-volatility HJM model exists (it is the starting point of ``Markov-functional'' and ``quadratic Gaussian'' short-rate models, not discussed here) but the clean closed-form drift \eqref{ch24:eq-hjmdrift}, which relied only on $T$-integrals of a curve known at time $t$, no longer separates from the state in the same way. CIR is best read as a short-rate model in its own right (\cref{ch18:sec-cir}), historically motivated independently of HJM by the wish for a nonnegative rate, rather than as an HJM special case.
+\begin{coursenote}[CIR inside HJM: a random volatility]\label{ch24:cn-cir}
+The slides list CIR alongside Ho--Lee and Hull--White with no further comment \ts{13}{24}{1:02:13}. The case is different: with bond prices A exp(-B r), B a function of T-t, the forward rate is linear in the short rate and its volatility is the derivative of B times sigma times the square root of r. This is random (it depends on the level of the short rate), but adapted, so CIR is a one-factor HJM model and the drift condition holds path by path; it cannot be obtained from a deterministic volatility function of (t,T), as the other two can.
 \end{coursenote}
 
 \begin{remark}[Calibrating $\sigma(t,T)$]\label{ch24:rem-calib}
@@ -230,7 +230,7 @@ As a second, independent check, \cref{ch24:prop-vasicek} predicts that the short
 \section{Extension to credit: hazard rates}\label{ch24:sec-credit}
 
 \subsection{Survival probabilities as a second discount curve}
-\Cref{ch08:prop-numeraire} priced default-free cash flows with $Z(t,T)$. A defaultable bond needs a second curve: the market-implied \emph{survival probability} $p(t,T)$, the risk-neutral probability, seen at $t$, that a reference entity has not defaulted by $T$ \ts{13}{24}{1:12:45}. Exactly as $Z(t,T)$ was parametrised by instantaneous forward rates, $p(t,T)$ is parametrised by instantaneous \emph{forward hazard rates} $h(t,T)$:
+\Cref{ch08:prop-numeraire} priced default-free cash flows with $Z(t,T)$. A defaultable bond needs a second curve: the market-implied \emph{survival probability} $p(t,T)$, the probability, seen at $t$, that a reference entity has not defaulted by $T$ (risk-neutral if rates and default are independent; in general, defined by \eqref{ch24:eq-defbond}, it is the probability under the $T$-forward measure) \ts{13}{24}{1:12:45}. Exactly as $Z(t,T)$ was parametrised by instantaneous forward rates, $p(t,T)$ is parametrised by instantaneous \emph{forward hazard rates} $h(t,T)$:
 \begin{equation}\label{ch24:eq-survival}
   p(t,T)=\exp\Bigl(-\int_t^Th(t,s)\,\dd s\Bigr),\qquad p(t,t)=1,
 \end{equation}
@@ -298,7 +298,7 @@ The slide's other running example \ts{13}{24}{1:20:05} is a 10-year, \$100M stru
 \textbf{HJM drift condition (no-arbitrage, one factor, under $\Q$).}
 $\displaystyle\alpha^{\Q}(t,T)=\sigma(t,T)\int_t^T\sigma(t,s)\,\dd s$; with $n$ factors, sum this over $i=1,\dots,n$.\\[2pt]
 \textbf{Real-world drift.} $\alpha^{\Prob}(t,T)=\alpha^{\Q}(t,T)-\sigma(t,T)\lambda_t$ (Girsanov, market price of risk $\lambda_t$).\\[2pt]
-\textbf{Short-rate special cases.} $\sigma(t,T)\equiv\sigma_0\Rightarrow$ Ho--Lee; $\sigma(t,T)=\sigma_0e^{-a(T-t)}\Rightarrow$ Hull--White/Vasicek; CIR's $\sigma\sqrt{r_t}$ is level-dependent and does not embed in one-factor HJM.\\[2pt]
+\textbf{Short-rate special cases.} $\sigma(t,T)\equiv\sigma_0\Rightarrow$ Ho--Lee; $\sigma(t,T)=\sigma_0e^{-a(T-t)}\Rightarrow$ Hull--White/Vasicek; CIR $\Rightarrow$ the random (level-dependent) $\sigma(t,T)=\sigma\sqrt{r_t}\,\partial_TB(T-t)$, not a deterministic function of $(t,T)$.\\[2pt]
 \textbf{Credit.} $p(t,T)=\exp\bigl(-\int_t^Th(t,s)\dd s\bigr)$, $\dd h(t,T)=\alpha^h(t,T)\dd t+\sigma^h(t,T)\dd B^h_t$,
 $\displaystyle\alpha^h(t,T)=\sigma^h(t,T)\int_t^T\sigma^h(t,s)\,\dd s+\rho\Bigl[\sigma^h(t,T)\int_t^T\sigma(t,s)\,\dd s+\sigma(t,T)\int_t^T\sigma^h(t,s)\,\dd s\Bigr]$ ($\rho=\Corr(B,B^h)$; $\rho=0$ recovers the rates-only form with $h$ in place of $f$). Defaultable zero-recovery bond: $\tilde Z(t,T)=Z(t,T)p(t,T)$.
 \end{keyformulas}

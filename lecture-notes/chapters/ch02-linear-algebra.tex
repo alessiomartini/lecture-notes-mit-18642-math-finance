@@ -136,8 +136,8 @@ Yes. $\bm\pi(t)$ is in general \emph{not} stationary: it changes with $t$ until 
 settles. A finite chain always \emph{has} at least one stationary $\bm\pi^*$ (\cref{prop:stochastic} and
 Perron--Frobenius), but $\bm\pi(t)$ need not converge to it. The periodic chain just below the
 proposition is the standard counterexample: it has $\bm\pi^*=(\frac12,\frac12)\T$, yet starting from
-state~1 the distribution flips between $(1,0)\T$ and $(0,1)\T$ forever. Convergence needs the chain
-to be irreducible \emph{and} aperiodic; this is the condition ``some $A^k>0$'' below.
+state~1 the distribution flips between $(1,0)\T$ and $(0,1)\T$ forever. Convergence is guaranteed if the chain
+is irreducible \emph{and} aperiodic; this is the condition ``some $A^k>0$'' below.
 \end{answer}\note*{it would be nice to have a picture of a markov chain, the usual one: oriented graph with weights}
 \begin{figure}[ht]
 \centering
@@ -686,8 +686,7 @@ $\lambda_i^t=e^{-iE_it/\hbar}$. One difference: $U$ is unitary ($|\lambda_i|=1$,
 $A$ has $|\lambda_i|\ne1$, so modes grow or die. The continuous-time analogue is $\dot{\bm u}=G\bm u$,
 $\bm u(t)=e^{Gt}\bm u_0$, with $A=e^{G\Delta t}$.
 \end{answer}
-Modes with $|\lambda_i|<1$ die out, those with $|\lambda_i|>1$ explode, and if the largest eigenvalue is
-$1$ and simple, $\bm u_t$ converges to a multiple of its eigenvector \ts{24}{4}{6:21}. (For a physicist:
+Modes with $|\lambda_i|<1$ die out, those with $|\lambda_i|>1$ explode, and if $1$ is a simple eigenvalue and all the others have $|\lambda_i|<1$, $\bm u_t$ converges to a multiple of its eigenvector \ts{24}{4}{6:21}. (For a physicist:
 normal-mode decomposition of a linear discrete-time system.)\note+{bello, mi piace!}
 
 \begin{coursenote}[Erratum in the slides]
@@ -930,7 +929,7 @@ $\bm u_i\mapsto\bm e_i$ is $U^{-1}=U\T$. A-6 still to do (singular values: $2\sq
 \end{exercise}
 \feedback*{B-1: (a), (b) correct.\par (c) False, and the condition is stronger than symmetric:
 $U=V$ gives $A=U\Sigma U\T$, symmetric \emph{and} PSD.\par (d) Hence false: $A=-I$ is symmetric with $\Sigma=I$,
-and $U=V$ would give $A=I$. For symmetric $A=Q\Lambda Q\T$ take $U=Q$, $V=Q\,\diag(\operatorname{sign}\lambda_i)$:
+and $U=V$ would give $A=I$. For symmetric $A=Q\Lambda Q\T$ take $U=Q$, $V=Q\,\diag(\operatorname{sign}\lambda_i)$ (with sign $+1$ if $\lambda_i=0$):
 they differ by the signs of the columns with $\lambda_i<0$.\par B-2: $A\T$ is usually not invertible (not even square), so the proof must avoid it. Take $AA\T\bm v=\lambda\bm v$,
 $\lambda\ne0$, and set $\bm w=A\T\bm v$. Then $A\T A\bm w=A\T(AA\T\bm v)=\lambda\bm w$, and $\bm w\ne0$ because
 $\bm w=0$ would give $\lambda\bm v=A\bm w=0$. Same argument in the other direction.}
@@ -1046,7 +1045,7 @@ the power method computes it.)
 Because options are the derivatives that reveal \emph{probabilities}. A forward or future on the stock
 has a linear payoff $S_T-K$: its price gives only one number, the (risk-neutral) mean of $S_T$. Calls with
 many strikes $K$ have kinked payoffs $(S_T-K)^+$, and from their prices one recovers the whole
-distribution: the price of \$1 paid if $S_T$ is near $K$ is $\partial^2C/\partial K^2$ (Breeden--Litzenberger, 1978,
+distribution: the price of \$1 paid if $S_T\in[K,K+\dd K]$ is $(\partial^2C/\partial K^2)\,\dd K$ (Breeden--Litzenberger, 1978,
 \cref{ch:duality}). Every other payoff of $S_T$ is a combination of calls (they are a ``basis''), and index
 options are among the most liquid derivatives, with dozens of strikes listed. So ``options'' is not a
 restriction: they are the building blocks.

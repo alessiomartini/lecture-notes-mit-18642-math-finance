@@ -428,7 +428,7 @@ For one training pair and loss $\ell=\tfrac12\|\bm a^{(L)}-\bm y\|^2$ define the
 where $\odot$ is the componentwise product. One forward pass (to store the $\bm z^{(l)},\bm a^{(l)}$) and one backward pass give the whole gradient at a cost proportional to the number of weights.
 \end{proposition}
 \begin{proof}
-The last formula is the chain rule for $\bm a^{(L)}=\varphi_L(\bm z^{(L)})$. Since $\bm z^{(l+1)}$ depends on $\bm z^{(l)}$ only through $\bm a^{(l)}=\varphi_l(\bm z^{(l)})$,
+The first formula is the chain rule for $\bm a^{(L)}=\varphi_L(\bm z^{(L)})$. Since $\bm z^{(l+1)}$ depends on $\bm z^{(l)}$ only through $\bm a^{(l)}=\varphi_l(\bm z^{(l)})$,
 $\delta^{(l)}_j=\sum_i\delta^{(l+1)}_i\,\partial z^{(l+1)}_i/\partial z^{(l)}_j=\sum_i\delta^{(l+1)}_iW^{(l+1)}_{ij}\varphi_l'(z^{(l)}_j)$. Finally $z^{(l)}_i=\sum_jW^{(l)}_{ij}a^{(l-1)}_j+b^{(l)}_i$ gives $\partial\ell/\partial W^{(l)}_{ij}=\delta^{(l)}_ia^{(l-1)}_j$ and $\partial\ell/\partial b_i^{(l)}=\delta^{(l)}_i$.
 \end{proof}
 The name is the direction of the recursion: the error signal is propagated from the output layer to the input layer, and each layer's derivative reuses the one above. (The formulas were checked against a finite-difference derivative for a $3\to4\to1$ sigmoid network: the derivative of a weight agrees to
@@ -458,7 +458,7 @@ attainable mean squared error is $0.0225$. So the plotted quantity is the mean \
 \end{coursenote}
 
 \paragraph{Our reconstruction.} To see the mechanics we repeated the experiment (numpy, hand-written backpropagation as in \cref{ch16:prop-bp}, inputs standardised, full-batch Adam with learning rate $10^{-2}$; the slides do not say which optimiser
-was used). After $4{,}000$ epochs the test-set mean squared error against the noisy prices is $0.0259$ against a floor of $0.0225$, and the root-mean-square distance between the network and the \emph{noise-free} Black--Scholes--Merton price is $0.054$ (the prices range up to about $25$). At $4{,}000$ epochs the validation
+was used). After $4{,}000$ epochs the test-set mean squared error against the noisy prices is $0.0259$ against a floor of $0.0225$, and the root-mean-square distance between the network and the \emph{noise-free} Black--Scholes--Merton price is $0.054$ (the prices range up to about $33$). At $4{,}000$ epochs the validation
 error was still decreasing, so no overfitting phase was reached in this short run; Hull's $2{,}575$ epochs are specific to his optimiser and learning rate, not a universal number.
 
 \begin{finance}[Why imitate a formula that one already has?]

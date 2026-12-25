@@ -676,7 +676,7 @@ works well for bond curves (slide 29).
 On a desk, ``risk'' first means: how much do I make or lose if rates move \ts{24}{7}{54:42}?
 
 \begin{definition}[PV01 and delta ladder]
-The \emph{PV01} (or DV01) of a position is its sensitivity to a 1\,bp move of the curve inputs, computed by a
+The \emph{PV01} (or DV01) of a position is its sensitivity to a 1\,bp move of the curve inputs, i.e.\ $1\,\text{bp}=10^{-4}$ times the derivative computed by a
 two-sided finite difference (slide 30)
 \[
   \frac{\partial\mathrm{PV}}{\partial r}\approx\frac{\mathrm{PV}(r+\epsilon)-\mathrm{PV}(r-\epsilon)}{2\epsilon},

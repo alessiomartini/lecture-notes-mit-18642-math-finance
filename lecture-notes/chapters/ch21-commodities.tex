@@ -46,7 +46,7 @@ Ornstein--Uhlenbeck process of \cref{ch:sde}; the crack-spread example of \cref{
 \section{Contango, backwardation and cash-and-carry}\label{ch21:sec-carry}
 
 The lecture opens with a news item of March 2009: the trading house Trafigura expects its best results ever \emph{because} oil prices are low and the market is in contango
-\ts{13}{13}{1:06}. A year earlier oil had reached \$159 per barrel and traders had been blamed for it; in 2009 it fell to about \$30 and the same traders made record profits
+\ts{13}{13}{1:06}. A year earlier oil had reached \$159 per barrel (so in class; the 2008 record was about \$147) and traders had been blamed for it; in 2009 it fell to about \$30 and the same traders made record profits
 \ts{13}{13}{2:07}. The apparent paradox is resolved by looking at the futures curve.
 
 \subsection{The futures curve}
@@ -374,8 +374,8 @@ withdraw $z_i$ & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 20 & 40 & 40\\
 \bottomrule
 \end{tabular}
 \end{center}
-and an intrinsic value of $5850-4316=1534$ dollars (average purchase price $43.16$, average sale price $58.50$). Without the rate limits one would fill the tank in February for $3540$ and empty it in January for $5910$ (value $2370$): the injection limit alone
-costs $836$, and the LP finds the cheapest way around it, filling in the cheap months first. (Computed for these notes with \texttt{scipy.optimize.linprog}.) The quant's value is this plus the value of the flexibility, the time value of the spread options.
+and an intrinsic value of $5850-4316=1534$ dollars (average purchase price $43.16$, average sale price $58.50$). Without the rate limits one would fill the tank in February for $3540$ and empty it in January for $5910$ (value $2370$): the rate limits together
+cost $836$, and the LP finds the cheapest way around it, filling in the cheap months first. (Computed for these notes with \texttt{scipy.optimize.linprog}.) The quant's value is this plus the value of the flexibility, the time value of the spread options.
 
 \begin{exercise}[not from the course: intrinsic vs extrinsic value of storage]\label{ch21:ex-intrinsic}
 A storage facility can inject/withdraw at most $10$ units per month and holds at most $50$ units, currently empty. Given monthly futures prices
@@ -642,7 +642,7 @@ with the parameters above this is $0.977$ for $(\tau_1,\tau_2)=(0.6,0.9)$, $0.96
 \subsection{Seasonality}\label{ch21:sec-season}
 (Not discussed in class beyond the observation of heating oil in winter, \cref{ch09:sec-crack}.) Energy prices have a deterministic seasonal pattern: gas and heating oil dearer in winter, power in summer and winter peaks. The simplest device is $\ln S_t=f(t)+X_t$, $f$ a deterministic periodic function (for example a truncated Fourier series in $t$ with period one year) and $X$ a mean-reverting process as
 in~\eqref{ch21:eq-ou}. Then $F(t,T)=e^{f(T)}\cdot\E_\Q[e^{X_T}\mid\mathcal F_t]$, so the seasonal shape is multiplied onto the non-seasonal curve of~\eqref{ch21:eq-schwartz}, and $f$ can be chosen so that the model reproduces \emph{exactly} the observed forward curve today. This is the mechanism by which the lecture's constants
-$\alpha_1,\alpha_2,\alpha_3$ (next section) ``are chosen to match market data'': shape parameters absorb what the model does not explain and leave the \emph{dynamics} to the model.
+$\alpha_1,\alpha_2,\alpha_3$ ``are chosen to match market data'': shape parameters absorb what the model does not explain and leave the \emph{dynamics} to the model.
 
 % ==================================================================
 \section{Why spot models fail for power, and the stack alternative}\label{ch21:sec-stack}
@@ -680,8 +680,8 @@ essentially vertical segment once the stack is exhausted (\emph{price spike}: an
 or a shortage price cap).
 \end{proposition}
 \begin{proof}[Justification (not discussed in class)]
-Immediate from \eqref{ch21:eq-stack}: between two consecutive kink points $D\in[Q_{k-1},Q_k)$ the marginal unit is fixed at $k$, so $P=c_{(k)}(G)$, linear (indeed usually
-constant, or linear if unit $k$ itself burns gas); at $D=Q_k$ the marginal unit switches to $k+1$ and $P$ jumps (it is flat in $D$ while a single unit is
+Immediate from \eqref{ch21:eq-stack}: between two consecutive kink points $D\in(Q_{k-1},Q_k]$ the marginal unit is fixed at $k$, so $P=c_{(k)}(G)$, linear (indeed usually
+constant, or linear if unit $k$ itself burns gas); just above $D=Q_k$ the marginal unit switches to $k+1$ and $P$ jumps (it is flat in $D$ while a single unit is
 marginal, in a discrete stack) by $c_{(k+1)}-c_{(k)}$; if $D>\sum_iq_{(i)}$ (total capacity), \eqref{ch21:eq-stack} has no solution and the price is set
 by the market's scarcity mechanism (an administrative cap, e.g.\ \$1{,}000/MWh or higher in some US markets, or unserved load).
 \end{proof}
@@ -690,9 +690,9 @@ by the market's scarcity mechanism (an administrative cap, e.g.\ \$1{,}000/MWh o
 Take a caricature grid: $400$\,MW nuclear at \$8, $300$\,MW coal at \$18, $400$\,MW of gas units with heat rates $7,7.5,8,8.5$ ($100$\,MW each, cost $hG+3$), $200$\,MW of
 peaking gas with heat rates $11,13,15,18$ ($50$\,MW each), and two $40$\,MW oil peakers at \$150 and \$300 (a stand-in for a price cap). With demand $D_t=950+130X_t$
 ($X_t$ an AR(1) with $\phi=0.8$, roughly a daily load shape) and $\ln G_t$ an OU process ($\phi=0.995$ per period, $\sigma=0.03$, so a slowly wandering gas price around
-$G_0=4$), simulating $2\times10^4$ periods gives a price series with mean \$46.5, median \$39.7, excess kurtosis $47$ (against $3$ for a Gaussian) and skewness $4.3$: the
+$G_0=4$), simulating $2\times10^4$ periods gives a price series with mean \$46.5, median \$39.7, excess kurtosis $47$ (against $0$ for a Gaussian) and skewness $4.3$: the
 distribution is exactly of the shape of \cref{ch21:tab-kurt}, with a heavy right tail generated \emph{purely} by the nonlinearity of $\Phi$, not by any exogenous jump process
-imposed on the price. Conditional on the marginal unit, price and gas price are strongly correlated ($\mathrm{Corr}\approx0.94$ when a gas unit is marginal in the mid-stack); once
+imposed on the price. Conditional on some gas unit being marginal, price and gas price are strongly correlated ($\mathrm{Corr}\approx0.94$ when a gas unit is marginal in the mid-stack); once
 demand exceeds the whole stack the price is capped at \$500 regardless of $G_t$: the correlation with gas \emph{breaks down} exactly in the regime that matters most for a hedger,
 another symptom of \Cref{ch21:prop-stack}. (Simulation for these notes; the numbers are illustrative, not calibrated to a real grid.)
 \end{example}
@@ -705,7 +705,7 @@ another symptom of \Cref{ch21:prop-stack}. (Simulation for these notes; the numb
   \addplot[thick,color=defcol,mark=none] coordinates {(0,46.52) (1,48.73) (2,48.78) (3,45.54) (4,45.31) (5,40.87) (6,41.07) (7,44.47) (8,47.25) (9,45.21) (10,42.4) (11,44.45) (12,48.02) (13,42.48) (14,18.0) (15,42.8) (16,18.0) (17,45.2) (18,45.38) (19,46.92) (20,47.81) (21,48.85) (22,45.0) (23,49.12) (24,48.8) (25,51.49) (26,66.37) (27,52.64) (28,53.52) (29,51.91) (30,65.06) (31,50.24) (32,81.87) (33,60.49) (34,61.49) (35,48.31) (36,49.8) (37,49.43) (38,47.73) (39,46.8) (40,48.65) (41,47.07) (42,47.57) (43,43.28) (44,46.69) (45,47.39) (46,46.31) (47,41.79) (48,40.53) (49,42.8) (50,44.79) (51,44.45) (52,45.02) (53,42.71) (54,41.49) (55,42.49) (56,43.28) (57,44.81) (58,45.16) (59,45.56) (60,65.9) (61,44.43) (62,42.45) (63,54.04) (64,51.84) (65,57.36) (66,38.46) (67,38.1) (68,38.29) (69,38.99) (70,36.95) (71,35.62) (72,37.57) (73,49.0) (74,38.61) (75,49.15) (76,57.08) (77,37.84) (78,32.31) (79,34.72) (80,43.84) (81,34.16) (82,34.78) (83,32.16) (84,31.78) (85,34.95) (86,33.72) (87,37.13) (88,35.46) (89,38.75) (90,41.71) (91,60.92) (92,53.55) (93,60.73) (94,40.85) (95,38.58) (96,40.18) (97,49.71) (98,39.12) (99,39.6) (100,38.54) (101,34.62) (102,36.01) (103,36.88) (104,37.51) (105,35.17) (106,34.33) (107,33.93) (108,35.32) (109,53.34) (110,71.34) (111,150.0) (112,59.13) (113,44.8) (114,34.87) (115,33.52) (116,30.19) (117,32.15) (118,33.42) (119,32.9) (120,33.12) (121,30.76) (122,30.38) (123,29.29) (124,28.15) (125,29.46) (126,30.48) (127,31.68) (128,31.83) (129,29.65) (130,29.17) (131,30.55) (132,33.22) (133,32.04) (134,35.77) (135,34.63) (136,37.55) (137,40.15) (138,41.65) (139,39.16) (140,37.84) (141,37.81) (142,41.58) (143,56.53) (144,38.89) (145,39.12) (146,39.05) (147,36.59) (148,38.25) (149,38.61) (150,38.52) (151,38.76) (152,37.22) (153,36.69) (154,18.0) (155,40.34) (156,38.73) (157,38.71) (158,39.17) (159,39.75) (160,44.51) (161,44.36) (162,48.64) (163,53.26) (164,80.2) (165,75.71) (166,100.94) (167,71.55) (168,68.9) (169,78.15) (170,80.81) (171,99.38) (172,97.26) (173,300.0) (174,500.0) (175,150.0) (176,500.0) (177,150.0) (178,99.91) (179,79.67)};
 \end{axis}
 \end{tikzpicture}
-\caption{$180$-day window of the simulated stack price of \Cref{ch21:ex-stack} (log scale). Sharp up-spikes occur when demand exceeds the stack (capped at \$500) or dips to a low-cost
+\caption{$180$-day window of the simulated stack price of \Cref{ch21:ex-stack} (log scale). Sharp up-spikes occur when demand exceeds the stack (capped at \$500), down-spikes when it dips to a low-cost
 segment (the \$18 troughs, an artifact of the toy grid); between spikes the series reverts to the \$30--\$50 range in a few periods, exactly the pattern of \Cref{ch21:tab-kurt}.
 Simulated for these notes.}\label{ch21:fig-stack}
 \end{figure}
@@ -729,7 +729,7 @@ No specific numerical grid was given in the lecture.
 \begin{align*}
 &\text{Cash-and-carry:} && F(t,T)=S_te^{(r+w-y)(T-t)}\ \ (\text{contango if }r+w>y)\\
 &\text{Margrabe (zero-strike spread):} && V=e^{-rT}\bigl[F_2\Phi(d_1)-F_1\Phi(d_2)\bigr],\ \ \sigma=\sqrt{\sigma_1^2+\sigma_2^2-2\rho\sigma_1\sigma_2}\\
-&\text{Storage value:} && \max\nolimits_{\{q_i\}}\ \textstyle\sum_iq_iF(t,T_i)-\text{costs}\\
+&\text{Storage value:} && \max\nolimits_{\{q_i\}}\ \textstyle-\sum_iq_iF(t,T_i)-\text{costs}\quad(q_i>0:\text{injection})\\
 &\text{(rate/capacity limits)} && \text{s.t.\ }\eqref{ch21:eq-rates}\text{--}\eqref{ch21:eq-cap}\\
 &\text{Spark spread:} && \Pi=\bigl(P-H\!\cdot\!G-c\bigr)^+,\quad V\ \text{Kirk-approximated,~}\eqref{ch21:eq-kirk}\\
 &\text{One-factor Schwartz:} && F(t,T)=S_t\exp\bigl[\text{deterministic function of }X_t,\tau\bigr],\ \ \eqref{ch21:eq-schwartz}\\

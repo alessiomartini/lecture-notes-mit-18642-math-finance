@@ -365,7 +365,7 @@ Andreev's ``move one point and watch PC1 swing'' demonstration \ts{24}{9}{11:38}
 \end{axis}
 \end{tikzpicture}
 \caption{Scree plot (log scale) of the PCA of daily changes of 9 Treasury yields, 2001--2005 (2013 Case
-Study~7; 2024 PS3 Problem~4). The first three eigenvalues are separated by roughly an order of magnitude
+Study~7; 2024 PS3 Problem~4). The first three eigenvalues are separated by factors of about $3$ to $9$
 each, the pattern Andreev wants to see \ts{24}{9}{53:42}; standardising moves variance from PC1 to PC2.}\label{ch07:fig-scree}
 \end{figure}
 
@@ -376,7 +376,7 @@ in one number. With $\pi_k=\lambda_k/\sum_j\lambda_j$,
 \]
 the ``effective number of independent directions'' (the inverse participation ratio, familiar from
 localisation physics): $\mathrm{ED}=1$ for a rank-one matrix such as the $4\times4$ matrix of ones, $2$ for two
-decoupled blocks of perfectly correlated variables, $p$ for the identity. For the 2001--2005 Treasury covariance
+equal decoupled blocks of perfectly correlated variables, $p$ for the identity. For the 2001--2005 Treasury covariance
 PCA, ED $\approx1.37$.
 
 \paragraph{Out-of-sample variance explained} \ts{24}{9}{20:07}. In finance PCA is calibrated on the past and
@@ -445,7 +445,7 @@ inverted, as in 2023--2024 \ts{24}{9}{41:11}; the Fed sets its short end (the 50
 moved the leftmost point), the rest is market expectation \ts{24}{9}{43:12}. A movie of the curve would show
 ``strings flopping around'': mostly moving up and down, a little tilting, a little bending \ts{24}{9}{42:12}.
 
-\paragraph{The three factors.} Running PCA on daily yield changes gives, in every period and data set
+\paragraph{The three factors.} Running PCA on daily yield changes typically gives (covariance PCA over long samples; the shares vary with the data set)
 (\cref{ch07:fig-loadings}, \cref{ch07:tab-share}):
 \begin{itemize}
   \item \textbf{PC1 = level}: all loadings of the same sign; yields move up or down together. It explains
@@ -546,7 +546,7 @@ sits nearer 5 years, reflecting shorter investment horizons. Once the level and 
 small but structured features emerge from ``the big noise of rates going up and down'' \ts{24}{9}{1:19:59}.
 
 \paragraph{The last PC is interesting too} \ts{13}{15}{1:21:57}. In the 2013 case study PC9, with the smallest
-variance (0.8 bp/day), is essentially the 7-year yield against a weighted average of the 5- and 10-year: the
+standard deviation (0.8 bp/day), is essentially the 7-year yield against a weighted average of the 5- and 10-year: the
 most stable linear combination of yields, i.e.\ the best hedge of the 7-year point with its neighbours.
 Cumulating the scores shows the history of the factors \ts{13}{15}{1:23:00}: over 2001--2005 cumulative PC1
 fell from 0 to about $-8$ and came back (rates fell, then rose), cumulative PC2 rose to about 6 and fell back
@@ -771,7 +771,7 @@ $\Cov(\bm f_t,\bm\epsilon_{t'})=0$ for all $t,t'$.
 The key assumption is that $\Psi$ is \emph{diagonal}: all co-movement between assets goes through the factors.
 
 \begin{proposition}[Moments of the factor model]\label{ch07:prop-lfm}
-$\E[\bm x_t\mid\bm f_t]=\bm\alpha+B\bm f_t$, $\Cov[\bm x_t\mid\bm f_t]=\Psi$, and unconditionally
+$\E[\bm x_t\mid\bm f_t]=\bm\alpha+B\bm f_t$, $\Cov[\bm x_t\mid\bm f_t]=\Psi$, and unconditionally [the conditional statements need $\bm\epsilon_t$ independent of $\bm f_t$, not only uncorrelated]
 \begin{equation}\label{ch07:eq-lfmcov}
   \E[\bm x_t]=\bm\alpha+B\bm\mu_f,\qquad \Sigma_x=\Cov[\bm x_t]=B\,\Omega_f\,B\T+\Psi .
 \end{equation}
@@ -849,8 +849,9 @@ growth, interest rates, housing starts, unemployment. Chen, Roll and Ross (1986)
 variables (\cref{ch:timeseries}) \ts{13}{15}{20:03}, \ts{13}{15}{21:07}. Since $F$ is observed, each asset's
 loadings are again time-series OLS estimates, with $\hat\sigma_i^2=\hat{\bm\epsilon}_i\T\hat{\bm\epsilon}_i/(T-K-1)$,
 $\hat\Omega_f$ the sample covariance of the factors and $\hat\Sigma_x=\hat B\hat\Omega_f\hat B\T+\hat\Psi$ \ts{13}{15}{22:10}.
-If residual variances differ or residuals are correlated, generalised least squares is the efficient
-estimator \ts{13}{15}{23:15}.
+[In class: if residual variances differ or residuals are correlated, generalised least squares is the efficient
+estimator. Across assets this makes no difference: the regressors are the same for every asset, so GLS coincides with OLS
+(as in \cref{ch09:thm-varols}); it matters for errors that are heteroskedastic or autocorrelated in time.] \ts{13}{15}{23:15}.
 
 \begin{coursenote}[Erratum: slide 11 of \file{lecnote15}]
 The estimator of the multifactor covariance is written $\hat\sigma_M^2\hat B\hat\Omega_f\hat B'+\hat\Psi$; the factor
@@ -909,7 +910,7 @@ In the industry model with OLS, $\bm h_k$ is the equal-weighted portfolio of ind
 \paragraph{Fama--French factors} \ts{13}{15}{25:23}. Fama and French turned attributes into factor
 \emph{returns} by sorting. At each $t$, rank the stocks by an attribute (market cap for \emph{size},
 book-to-market for \emph{value versus growth}) \ts{13}{15}{26:25}, split into quintiles, and define the factor
-as the return of the equal-weighted top quintile minus the bottom quintile (a zero-cost hedge portfolio)
+as the return of the equal-weighted top quintile minus the bottom quintile (a zero-cost hedge portfolio; the published factors use value-weighted $2\times3$ sorts)
 \ts{13}{15}{27:32}. Then estimate each stock's loadings on these factors by time-series regressions. In the
 published factors the sign is chosen so that the factor has a positive average return, e.g.\ small minus big
 (SMB) and high minus low book-to-market (HML) \ts{13}{15}{28:35}. Value stocks are cheap relative to book

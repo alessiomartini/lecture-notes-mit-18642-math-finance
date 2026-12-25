@@ -187,8 +187,8 @@ By \eqref{ch14:eq-price} the price gives $\Q(A)$, not the true probability $\Pro
 pricing kernel is $m=\dd\Q/\dd\Prob$ then $\Q(A)=\E^{\Prob}[m\ind_A]$. Example:
 $\Prob(A)=0.5$ and $m(A)=0.8$, $m(A^c)=1.2$ (the event is a ``good'' state in which one is willing to pay less
 for a payoff, e.g.\ a payoff correlated with market gains); then $\E^{\Prob}[m]=1$ and the price is
-$0.5\cdot0.8=0.40$, well below the true $0.50$. For an event that is unrelated to aggregate wealth, $m$ is constant,
-$\Q=\Prob$, and the price is the physical probability; this is the case in which prediction markets can be
+$0.5\cdot0.8=0.40$, well below the true $0.50$. For an event that is unrelated to aggregate wealth, $\E^{\Prob}[m\mid\ind_A]=1$,
+so $\Q(A)=\Prob(A)$, and the price is the physical probability; this is the case in which prediction markets can be
 read directly as forecasts. The lecture does not discuss this point; it does say that hedge funds traded the election
 contracts against crypto and the S\&P \ts{24}{20}{13:39}, which is exactly a bet that the election
 outcome is correlated with those assets.
@@ -295,8 +295,8 @@ $b=\E[V\mid\text{sell}]=\tfrac{1-\alpha}2$.
 For $\alpha=0.1$: $a=0.55$, $b=0.45$. Against an uninformed trader (probability $0.9$) the market maker gains, per unit, half the spread, $0.05$, on average
 (she sells at $0.55$ a contract worth $0.5$ in expectation). Against an informed trader (probability $0.1$) she
 loses $0.45$: she sells at $0.55$ a contract that pays $1$. The expected profit is $0.9(0.05)-0.1(0.45)=0$, confirming
-\cref{ch14:prop-gm}. If the required spread is one cent, as in the election market, the model says the market maker
-believed that $\alpha\approx0.01$: at most one trade in a hundred was against someone who knew the answer, and
+\cref{ch14:prop-gm}. If the required spread is one cent, as in the election market, the model says that quoting it
+breaks even only if $\alpha\approx0.01$ (at prior $\frac12$): at most one trade in a hundred was against someone who knew the answer, and
 large trades could be absorbed because the fraction of informed flow was so small.
 \end{example}
 
@@ -329,7 +329,7 @@ both quotes converge to $0$ and $1$: the market ``goes to the boundary'' and quo
 
 \begin{exercise}[not from the course]\label{ch14:ex-gm}
 Generalise \cref{ch14:prop-gm} to a prior $\Prob(V=1)=\pi_0\neq\tfrac12$ and derive the ask and bid. Show that the spread
-is $\alpha$ times a factor depending on $\pi_0$, and identify the factor.
+is $4\alpha\pi_0(1-\pi_0)/\bigl(1-\alpha^2(2\pi_0-1)^2\bigr)$.
 \end{exercise}
 
 % ==================================================================
@@ -401,7 +401,7 @@ only the excess $(q-p)^2$ measures forecasting error. A market price is a foreca
 comparing a collection of prices with outcomes in this way is how one tests the claim, implicit in the lecture, that an exchange for events makes the
 world ``smarter about the future'' \ts{24}{20}{32:38}.
 
-\paragraph{Aggregation of information.} Suppose each of $n$ traders holds an independent private signal $s_i$ about $A$, with likelihood
+\paragraph{Aggregation of information.} Suppose each of $n$ traders holds a private signal $s_i$ about $A$, the signals being independent conditionally on $A$ and on $A^c$, with likelihood
 ratio $\lambda_i=\Prob(s_i\mid A)/\Prob(s_i\mid A^c)$. By Bayes' rule in odds form,
 \[
   \frac{\Prob(A\mid s_1,\dots,s_n)}{\Prob(A^c\mid s_1,\dots,s_n)}=\frac{\Prob(A)}{\Prob(A^c)}\prod_i\lambda_i,
@@ -410,7 +410,7 @@ so in \emph{log-odds} the evidence adds: $\operatorname{logit}p=\operatorname{lo
 With prior $\tfrac12$ and $\lambda=(2,3,1.5)$ the posterior odds are $9$ and $p=0.9$, higher than any single trader would say
 (each alone would have $2/3$, $3/4$, $3/5$). The purpose of a market is to make prices carry the pooled log-odds, and
 trading is the mechanism: each trader whose belief differs from the price trades, and by \cref{ch14:prop-kelly}
-the size of the trade grows with the edge, so the price moves toward the belief-weighted pool. That this works
+the size of the trade grows with the edge, so the price moves toward a weighted average of the beliefs. To reach the pooled value, which can lie outside the range of the single beliefs ($0.9$ above), traders must also learn from the price itself. That this works
 in practice is an empirical claim, not a theorem: it needs enough liquidity, the market-maker obligations of the previous sections, and traders who cannot manipulate at little cost
 (the ``manipulation'' objection heard by the founders \ts{24}{20}{6:22}).
 

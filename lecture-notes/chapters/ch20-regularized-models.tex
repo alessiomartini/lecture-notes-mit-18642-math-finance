@@ -105,8 +105,8 @@ For a non-decreasing knot sequence $\tau_0\le\tau_1\le\cdots$ let $B_{i,0}(t)=1$
 \end{definition}
 
 \begin{proposition}[Properties of B-splines]\label{ch20:prop-bspline}
-$B_{i,k}\ge0$; it vanishes outside $[\tau_i,\tau_{i+k+1}]$; $\sum_iB_{i,k}(t)=1$ on the interior of the knot range; for simple knots
-$B_{i,k}\in C^{k-1}$. Hence every $f=\sum_ic_iB_{i,k}$ is a spline of degree $k$ and its values lie between the smallest and the largest $c_i$.
+$B_{i,k}\ge0$; it vanishes outside $[\tau_i,\tau_{i+k+1}]$; $\sum_iB_{i,k}(t)=1$ for $t\in[\tau_k,\tau_{n-k})$, with knots $\tau_0,\dots,\tau_n$ (the whole range if the end knots are repeated $k+1$ times); for simple knots
+$B_{i,k}\in C^{k-1}$. Hence every $f=\sum_ic_iB_{i,k}$ is a spline of degree $k$ and its values, on the same interval, lie between the smallest and the largest $c_i$.
 \end{proposition}
 \begin{proof}
 Non-negativity and support follow by induction from the recursion, whose coefficients are non-negative on the supports involved. For the partition of unity
@@ -486,7 +486,7 @@ the corrected form of the ``$A\T(A\T A+\lambda^2I)^{-1}A\neq I$'' of slide~47 \t
 \end{axis}
 \end{tikzpicture}
 \caption{(a) Filter factors of Tikhonov ($w=s^2/(s^2+\lambda^2)$) and of TSVD (cut at $s=\lambda$). (b) Singular values $s_i$ of the toy calibration matrix of \cref{ch20:sec-lambda} (ten instruments, 100 parameters, $\kappa=126$) and the coefficients $|\bm u_i\T\bm y|$ of noisy data
-(1\% price noise; my computation). From mode 4 on the coefficients stop tracking $s_i$ and stay within one to four times the noise floor $\|\bm\varepsilon\|/\sqrt M$ (dashed), whereas $s_i$ keeps falling: the terms $\bm u_i\T\bm y/s_i$ of \eqref{ch20:eq-pinv} are then dominated by noise.}\label{ch20:fig-spectral}
+(1\% price noise; my computation). From mode 4 on the coefficients stop tracking $s_i$ and stay within one to five times the noise floor $\|\bm\varepsilon\|/\sqrt M$ (dashed), whereas $s_i$ keeps falling: the terms $\bm u_i\T\bm y/s_i$ of \eqref{ch20:eq-pinv} are then dominated by noise.}\label{ch20:fig-spectral}
 \end{figure}
 
 \begin{exercise}[(not from the course)]\label{ch20:exam-1-short}
@@ -573,7 +573,7 @@ $0.063$ with all ten: an unsuitable penalty (here: the minimum norm, which pulls
 \centering
 \begin{tikzpicture}
 \begin{axis}[name=a,width=6.4cm,height=5.4cm,xlabel={forward time $s$},ylabel={volatility},xmin=0,xmax=10,ymin=-0.02,ymax=0.42,
-  axis lines=left,grid=major,grid style={black!12},tick label style={font=\small},legend style={at={(0.5,-0.3)},anchor=north,draw=none,legend columns=1,font=\small}]
+  axis lines=left,grid=major,grid style={black!12},tick label style={font=\small},legend style={at={(0.5,-0.4)},anchor=north,draw=none,legend columns=1,font=\small}]
 \addplot[thick,black,dashed] coordinates {(0.000,0.2309) (0.303,0.2305) (0.606,0.2305) (0.909,0.2312) (1.212,0.2333) (1.515,0.2368) (1.818,0.2416) (2.121,0.2467) (2.424,0.2509) (2.727,0.2528) (3.030,0.2511) (3.333,0.2457) (3.636,0.2371) (3.939,0.2267) (4.242,0.2159) (4.545,0.2063) (4.848,0.1986) (5.152,0.1931) (5.455,0.1895) (5.758,0.1876) (6.061,0.1868) (6.364,0.1868) (6.667,0.1873) (6.970,0.1882) (7.273,0.1894) (7.576,0.1907) (7.879,0.1922) (8.182,0.1937) (8.485,0.1953) (8.788,0.1969) (9.091,0.1984) (9.394,0.1999) (9.697,0.2012) (10.000,0.2024)};
 \addlegendentry{truth}
 \addplot[thick,thmcol,const plot] coordinates {(0.000,0.2275) (0.101,0.2275) (0.202,0.2275) (0.303,0.2275) (0.404,0.2275) (0.505,0.2275) (0.606,0.2275) (0.707,0.2275) (0.808,0.2275) (0.909,0.2275) (1.010,0.2431) (1.111,0.2431) (1.212,0.2431) (1.313,0.2431) (1.414,0.2431) (1.515,0.2431) (1.616,0.2431) (1.717,0.2431) (1.818,0.2431) (1.919,0.2431) (2.020,0.2528) (2.121,0.2528) (2.222,0.2528) (2.323,0.2528) (2.424,0.2528) (2.525,0.2528) (2.626,0.2528) (2.727,0.2528) (2.828,0.2528) (2.929,0.2528) (3.030,0.2457) (3.131,0.2457) (3.232,0.2457) (3.333,0.2457) (3.434,0.2457) (3.535,0.2457) (3.636,0.2457) (3.737,0.2457) (3.838,0.2457) (3.939,0.2457) (4.040,0.1940) (4.141,0.1940) (4.242,0.1940) (4.343,0.1940) (4.444,0.1940) (4.545,0.1940) (4.646,0.1940) (4.747,0.1940) (4.848,0.1940) (4.949,0.1940) (5.051,0.2413) (5.152,0.2413) (5.253,0.2413) (5.354,0.2413) (5.455,0.2413) (5.556,0.2413) (5.657,0.2413) (5.758,0.2413) (5.859,0.2413) (5.960,0.2413) (6.061,0.0444) (6.162,0.0444) (6.263,0.0444) (6.364,0.0444) (6.465,0.0444) (6.566,0.0444) (6.667,0.0444) (6.768,0.0444) (6.869,0.0444) (6.970,0.0444) (7.071,0.3991) (7.172,0.3991) (7.273,0.3991) (7.374,0.3991) (7.475,0.3991) (7.576,0.3991) (7.677,0.3991) (7.778,0.3991) (7.879,0.3991) (7.980,0.3991) (8.081,0.0020) (8.182,0.0020) (8.283,0.0020) (8.384,0.0020) (8.485,0.0020) (8.586,0.0020) (8.687,0.0020) (8.788,0.0020) (8.889,0.0020) (8.990,0.0020) (9.091,0.2893) (9.192,0.2893) (9.293,0.2893) (9.394,0.2893) (9.495,0.2893) (9.596,0.2893) (9.697,0.2893) (9.798,0.2893) (9.899,0.2893) (10.000,0.2893)};
@@ -583,12 +583,12 @@ $0.063$ with all ten: an unsuitable penalty (here: the minimum norm, which pulls
 \node[anchor=north] at (axis cs:8,0.4) {\small(a)};
 \end{axis}
 \begin{axis}[at={(a.east)},anchor=west,xshift=1.7cm,width=6.4cm,height=5.4cm,xlabel={$\log_{10}\lambda$},xmin=-2,xmax=1,ymode=log,ymin=0.1,ymax=100,
-  axis lines=left,grid=major,grid style={black!12},tick label style={font=\small},legend style={at={(0.5,-0.3)},anchor=north,draw=none,legend columns=1,font=\small}]
+  axis lines=left,grid=major,grid style={black!12},tick label style={font=\small},legend style={at={(0.5,-0.4)},anchor=north,draw=none,legend columns=1,font=\small}]
 \addplot[thick,thmcol] coordinates {(-4.000,20.0356) (-3.831,20.0356) (-3.661,20.0324) (-3.492,20.0227) (-3.322,20.0000) (-3.153,19.9547) (-2.983,19.8576) (-2.814,19.6505) (-2.644,19.2071) (-2.475,18.3139) (-2.305,16.6343) (-2.136,13.8900) (-1.966,10.3042) (-1.797,6.8123) (-1.627,4.3398) (-1.458,3.0388) (-1.288,2.4207) (-1.119,2.0097) (-0.949,1.6214) (-0.780,1.2945) (-0.610,1.1003) (-0.441,1.0259) (-0.271,1.0000) (-0.102,1.0032) (0.068,1.1586) (0.237,1.6570) (0.407,2.4207) (0.576,3.1812) (0.746,3.8576) (0.915,4.5955)};
 \addlegendentry{error / best error}
 \addplot[thick,defcol,dashed] coordinates {(-4.000,5.1023) (-3.831,5.1023) (-3.661,5.1023) (-3.492,5.1023) (-3.322,5.1023) (-3.153,5.1023) (-2.983,5.1023) (-2.814,5.1004) (-2.644,5.0967) (-2.475,5.0911) (-2.305,5.0763) (-2.136,5.0428) (-1.966,4.9740) (-1.797,4.8326) (-1.627,4.5536) (-1.458,4.0644) (-1.288,3.3538) (-1.119,2.5800) (-0.949,1.9438) (-0.780,1.4953) (-0.610,1.1830) (-0.441,1.0000) (-0.271,1.0327) (-0.102,1.5727) (0.068,3.3036) (0.237,7.1168) (0.407,12.9092) (0.576,19.3080) (0.746,26.6555) (0.915,38.3557)};
 \addlegendentry{GCV / minimum}
-\addplot[thick,intcol] coordinates {(-4.000,0.0000) (-3.831,0.0167) (-3.661,0.0167) (-3.492,0.0500) (-3.322,0.0833) (-3.153,0.2000) (-2.983,0.4333) (-2.814,0.9333) (-2.644,1.9833) (-2.475,4.1333) (-2.305,8.1500) (-2.136,14.7500) (-1.966,23.4500) (-1.797,32.1333) (-1.627,38.7167) (-1.458,42.8667) (-1.288,45.5333) (-1.119,48.2167) (-0.949,52.2000) (-0.780,57.6333) (-0.610,63.7833) (-0.441,71.3500) (-0.271,85.9667) (-0.102,122.8000) (0.068,201.8500) (0.237,330.2000) (0.407,487.9833) (0.576,645.5000) (0.746,809.7833) (0.915,1024.7500)};
+\addplot[thick,intcol] coordinates {(-2.814,0.0056) (-2.644,0.0119) (-2.475,0.0248) (-2.305,0.0489) (-2.136,0.0885) (-1.966,0.1407) (-1.797,0.1928) (-1.627,0.2323) (-1.458,0.2572) (-1.288,0.2732) (-1.119,0.2893) (-0.949,0.3132) (-0.780,0.3458) (-0.610,0.3827) (-0.441,0.4281) (-0.271,0.5158) (-0.102,0.7368) (0.068,1.2111) (0.237,1.9812) (0.407,2.9279) (0.576,3.8730) (0.746,4.8587) (0.915,6.1485)};
 \addlegendentry{residual $\rho/\delta$}
 \addplot[gray,dotted] coordinates {(-2,1)(1,1)};
 \node[anchor=north west] at (axis cs:-1.95,90) {\small(b)};
@@ -668,8 +668,8 @@ Combining the three terms with weights $\lambda_1,\lambda_2$ gives (slide~42, \t
 \end{equation}
 which is \eqref{ch20:eq-gen} with the two penalty terms of \cref{ch20:sec-general} (setting the gradient of the objective to zero gives the normal equations; here $L_1B\bm x=\bm v-\bm v_0$ so the first penalty acts on the change of surface, and $L_2$ acts on the coefficients).
 $K$ is invertible when the penalties together have no kernel in common with $WJ$; $\lambda_2>0$ with $L_2=I$ guarantees it. Two computational remarks from the Q\&A \ts{13}{10}{1:24:19}: only $J\T W^2\bm q^{\rm in}$ changes when market quotes tick, whereas the penalty matrices (and, if $J$ is
-approximately constant, $J\T W^2J$) can be precomputed, so the calibration runs in real time on live data; and the linear algebra is done in the space of $N\ll28{,}920$ coefficients, never on the full surface. When the pricing map $\bm q(\bm x)$ is not linear, each Newton step solves a regularised problem of this form; the resulting damped iteration is a
-Levenberg--Marquardt method (not discussed in class).
+approximately constant, $J\T W^2J$) can be precomputed, so the calibration runs in real time on live data; and the linear algebra is done in the space of $N\ll28{,}920$ coefficients, never on the full surface. When the pricing map $\bm q(\bm x)$ is not linear, each Newton step solves a regularised problem of this form; the resulting iteration is a
+regularised Gauss--Newton method (in the Levenberg--Marquardt method it is the step that is penalised) (not discussed in class).
 
 \begin{intuition}[Where in the chapter the pieces fit]
 Formula \eqref{ch20:eq-volsol} is one object seen three ways. As \emph{statistics}: ridge regression (\cref{ch05:sec-shrink}) with a design matrix $WJ$, observation weights, and a prior that surfaces are smooth and close to $\bm v_0$. As \emph{linear algebra}: the SVD filter \eqref{ch20:eq-filter} on

@@ -101,7 +101,7 @@ cash sits on the vertical axis with zero volatility and a positive return (over 
 \ts{24}{13}{11:35}); bonds have a little more of both, stocks more, an index fund less volatility than a single stock,
 commodities more, private equity and venture capital (illiquid, with a wide range of outcomes) are far up to the
 right \ts{24}{13}{12:39}\ts{13}{16}{24:06}. Two extremes anchor the picture: a lottery ticket has a
-return near $-100\%$ and a small volatility, and the fair coin flip has zero return and $100\%$ volatility
+return near $-100\%$ and a small volatility (so in class; in fact the rare jackpot makes its volatility very large, and only the typical outcome is $-100\%$), and the fair coin flip has zero return and $100\%$ volatility
 \ts{13}{16}{23:02}. A rational investor discards every point that has another point above and to the left of
 it, which is the idea of the efficient frontier \ts{13}{16}{26:13}.
 
@@ -188,7 +188,7 @@ Two consequences of \cref{ch10:prop-two} explain the pictures of the lectures.
   \item Adding a little of the riskier
       asset~2 to asset~1 \emph{reduces} the variance as long as $\rho<\sigma_1/\sigma_2$
       (the derivative of $\sigma_w^2$ at $w=0$ is $2\sigma_1(\rho\sigma_2-\sigma_1)$, negative iff $\rho<\sigma_1/\sigma_2$). Even for $\rho=0$ diversification lowers the risk and, when asset~2 has the higher return,
-      also \emph{raises} the return: every portfolio to the left of the minimum-variance point is dominated
+      also \emph{raises} the return: every portfolio below the minimum-variance point is dominated
       \ts{13}{14}{14:57}. For $\rho$ larger than the ratio of volatilities the minimum is the safer asset alone.
   \item The equal-volatility, zero-correlation case gives $\sigma^*=\sigma/\sqrt2$: ``a significant reduction of
       the risk by half-and-half'' \ts{13}{16}{31:31}; for three such assets it is $\sigma/\sqrt3$
@@ -323,7 +323,7 @@ The slides pose the same optimisation in three ways (slide~7) \ts{13}{14}{28:36}
 \begin{itemize}
   \item \textbf{Problem I}: minimise the variance for a given mean $\mu_0$;
   \item \textbf{Problem II}: maximise $\bm w\T\bm\mu$ for a given variance $\sigma_0^2$, with $\bm w\T\bm 1=1$;
-  \item \textbf{Problem III}: for a risk-aversion parameter $\lambda\ge0$ maximise
+  \item \textbf{Problem III}: for a risk-aversion parameter $\lambda>0$ maximise
         $\bm w\T\bm\mu-\frac\lambda2\bm w\T\Sigma\bm w$ with $\bm w\T\bm 1=1$.
 \end{itemize}
 All three have the same first-order conditions, and the \emph{efficient frontier} is the trace of the solutions
@@ -593,14 +593,15 @@ $\Cov(\dd W_i,\dd W_j)=\rho_{ij}\dd t$. Asset $i$ alone grows at the logarithmic
 A portfolio rebalanced \emph{continuously} to the weights $\bm w$ has
 \begin{equation}\label{ch10:eq-growth}
   g(\bm w)=\bm w\T\bm\mu-\tfrac12\bm w\T\Sigma\bm w,\qquad
-  g(\bm w)-\sum_iw_i\bigl(\mu_i-\tfrac12\sigma_i^2\bigr)=\tfrac12\Bigl(\sum_iw_i\sigma_i^2-\bm w\T\Sigma\bm w\Bigr)\ge0 .
+  g(\bm w)-\sum_iw_i\bigl(\mu_i-\tfrac12\sigma_i^2\bigr)=\tfrac12\Bigl(\sum_iw_i\sigma_i^2-\bm w\T\Sigma\bm w\Bigr)\ge0 ,
 \end{equation}
+the last inequality for long-only, fully invested weights ($w_i\ge0$, $\sum_iw_i=1$).
 \end{proposition}
 \begin{proof}
 The wealth $V$ of the constant mix satisfies $\dd V/V=\bm w\T\bm\mu\dd t+\bm w\T\bm\sigma\dd\bm W$ (its return is
 $\bm w\T$ times the vector of returns, \cref{ch:stochcalc}), so by It\^o's formula
 $\dd\log V=(\bm w\T\bm\mu-\tfrac12\bm w\T\Sigma\bm w)\dd t+\dots$. The inequality is $\Var(\sum_iw_iR_i)\le\sum_iw_i\Var R_i$,
-i.e.\ convexity of the variance.
+i.e.\ convexity of the variance, for which the weights must be non-negative with sum one.
 \end{proof}
 The gain is the ``volatility harvesting'' or ``diversification return''. Two uncorrelated assets with $\sigma=20\%$
 and the same $\mu$, kept at $50/50$, grow at $\mu-1\%$ per year, while each alone grows at $\mu-2\%$: the
@@ -1029,7 +1030,7 @@ covariance are the least-squares, unbiased and, under Gaussian assumptions, maxi
 one may instead use \emph{exponentially weighted moving averages} (\cref{ch:volatility}), \emph{dynamic factor
 models}, and optimisation with a simple model for $\Sigma$, notably Sharpe's \emph{single-index model}
 $R_i=\alpha_i+\beta_iR_m+\epsilon_i$ (with uncorrelated $\epsilon_i$), which gives $\Sigma=\sigma_m^2\bm\beta\bm\beta\T+
-\diag(\sigma^2_{\epsilon,i})$, or the \emph{constant correlation model}, $\Sigma_{ij}=\bar\rho\sigma_i\sigma_j$. A factor model
+\diag(\sigma^2_{\epsilon,i})$, or the \emph{constant correlation model}, $\Sigma_{ij}=\bar\rho\sigma_i\sigma_j$. The single-index model
 estimates $2m+1$ parameters instead of $m(m+1)/2$ (for $m=500$ stocks, $1001$ instead of $125{,}250$), and ``results in
 more precise inputs to the optimisation'' \ts{13}{14}{1:20:06}; see \cref{ch07:sec-lfm,ch:regularized} (shrinkage,
 regularised risk models) and \cref{ch05:sec-shrink}. The returns are the weak point: forecasting them is the actual
@@ -1053,10 +1054,10 @@ Volatility is only one measure of risk, and Kempthorne closes 2013 L14 by showin
   \item \textbf{Semi-variance}, $\E[\min(R_P-\E[R_P],0)^2]$, the downside variance, introduced by Markowitz himself:
         it controls downside rather than upside risk \ts{13}{14}{1:21:13}. Its square root, relative to a target,
         is the denominator of the Sortino ratio \ts{24}{13}{48:30}.
-  \item \textbf{Value at risk}, $\mathrm{VaR}_{1-\epsilon}(R_P)=\min\{r:\Prob(R_P\le-r)\le\epsilon\}$ with $\epsilon=0.05,0.01,0.001$,
+  \item \textbf{Value at risk}, $\mathrm{VaR}_{1-\epsilon}(R_P)=\min\{r:\Prob(R_P<-r)\le\epsilon\}$ with $\epsilon=0.05,0.01,0.001$,
         popularised by JP~Morgan's RiskMetrics \ts{13}{14}{1:22:18}. It is standard for cash instruments (stocks, bonds) but,
         as Kempthorne says, for derivatives with nonlinear payoffs ``things get complicated'' \ts{13}{14}{1:24:25}.
-  \item \textbf{Conditional VaR} (expected shortfall), $\mathrm{CVaR}_{1-\epsilon}(R_P)=\E[-R_P\mid-R_P\ge\mathrm{VaR}_{1-\epsilon}(R_P)]$, the average
+  \item \textbf{Conditional VaR} (expected shortfall), $\mathrm{CVaR}_{1-\epsilon}(R_P)=\frac1\epsilon\int_{1-\epsilon}^1\mathrm{VaR}_u(R_P)\,\dd u$, which for continuous losses is $\E[-R_P\mid-R_P\ge\mathrm{VaR}_{1-\epsilon}(R_P)]$, the average
         loss beyond the VaR, which is where VaR is silent; expected to enter bank regulation
         \ts{13}{14}{1:23:22}. The optimisation of CVaR is a linear programme (Rockafellar and Uryasev, 2000, cited on the slide).
 \end{itemize}
@@ -1237,7 +1238,7 @@ Sample volatilities and correlations are close to the population values; the sam
 standard error (\cref{ch10:sec-est}); for $\rho=0.8$ both are well below the population values ($0.085$ and $0.177$ against $0.15$ and $0.25$), an unlucky
 draw, and the cumulative-return curves of the last panel look very different from the others. Lessons observed live: with
 $\rho\le0.4$ the minimum-variance portfolio has a return and a volatility better than asset~1 alone; with
-$\rho=-1$ the variance would be zero \ts{13}{14}{11:47}; every portfolio to the left of the minimum-variance point is
+$\rho=-1$ the variance would be zero \ts{13}{14}{11:47}; every portfolio below the minimum-variance point is
 suboptimal \ts{13}{14}{14:57}.
 
 \textbf{Part 2: nine sector ETFs.} The SPDR sector funds XLB (materials), XLV (health care), XLP (consumer staples),

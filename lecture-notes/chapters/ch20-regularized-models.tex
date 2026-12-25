@@ -114,7 +114,7 @@ shift the index in the second term of $\sum_iB_{i,k}$:
 \[
   \sum_iB_{i,k}=\sum_iB_{i,k-1}\Bigl[\frac{t-\tau_i}{\tau_{i+k}-\tau_i}+\frac{\tau_{i+k}-t}{\tau_{i+k}-\tau_i}\Bigr]=\sum_iB_{i,k-1},
 \]
-and the case $k=0$ is $1$. Smoothness: at a simple knot each recursion step raises the differentiability by one, starting from a jump. (Checked numerically: the maximal deviation from $1$ is $4\times10^{-16}$.)
+and the case $k=0$ is $1$ (for $t\in[\tau_k,\tau_{n-k})$ the shift leaves no boundary terms: the first and last $B_{i,k-1}$ vanish there). Smoothness: at a simple knot each recursion step raises the differentiability by one, starting from a jump. (Checked numerically: the maximal deviation from $1$ is $4\times10^{-16}$.)
 \end{proof}
 Local support makes the calibration matrix banded and the response to a change of one parameter local; the convex-combination
 property makes the parameters interpretable as ``values of the curve''. This is why the same basis is used for the surface, in two dimensions,
